@@ -1,73 +1,38 @@
 <div class="sidebar">
 
-    <div class="logo">
+    <div class="sidebar-logo">
 
-        <h3>TaskFlow</h3>
+        <h2>🚀 TaskFlow</h2>
 
     </div>
 
-    <ul>
+    <nav>
 
-        <li>
+        <a href="/" class="sidebar-link">
+            🏠
+            <span>Dashboard</span>
+        </a>
 
-            <a href="/">
+        <a href="/categories/" class="sidebar-link">
+            📂
+            <span>Categories</span>
+        </a>
 
-                🏠 Dashboard
+        <a href="/calendar/" class="sidebar-link">
+            📅
+            <span>Calendar</span>
+        </a>
 
-            </a>
+        <a href="/analytics/" class="sidebar-link">
+            📊
+            <span>Analytics</span>
+        </a>
 
-        </li>
+        <a href="/profile/" class="sidebar-link">
+            👤
+            <span>Profile</span>
+        </a>
 
-        <li>
-
-            <a href="/categories/">
-
-                📂 Categories
-
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="/calendar/">
-
-                📅 Calendar
-
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="/analytics/">
-
-                📊 Analytics
-
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="/profile/">
-
-                👤 Profile
-
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="{% url 'logout' %}">
-
-                🚪 Logout
-
-            </a>
-
-        </li>
-
-    </ul>
+    </nav>
 
 </div>

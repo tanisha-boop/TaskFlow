@@ -29,11 +29,15 @@
 <body class="bg-light">
 <div class="wrapper">
 
+<div class="app-layout">
+
 {% if user.is_authenticated %}
 
-{% include 'components/sidebar.html' %}
+{% include "components/sidebar.html" %}
 
 {% endif %}
+
+<div class="content-area">
 <button
 
 id="menu-button"
@@ -192,9 +196,6 @@ class="btn btn-warning me-2">
 
 </footer>
 
-</div>
-
-</div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{% static 'js/theme.js' %}"></script>
 <script src="{% static 'js/sidebar.js' %}"></script>
@@ -203,5 +204,8 @@ class="btn btn-warning me-2">
 <script src="{% static 'js/animations.js' %}"></script>
 
 <script src="{% static 'js/profile-dropdown.js' %}"></script>
+</div>
+
+</div>
 </body>
 </html>
