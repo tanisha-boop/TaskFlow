@@ -1,0 +1,144 @@
+from django.shortcuts import render, redirect, get_object_or_404
+
+from .models import Task
+
+from .forms import TaskForm
+
+from django.contrib.auth.models import User
+
+from django.contrib.auth.decorators import login_required
+
+from django.db.models import Q
+
+from tasks.services.notifications import get_notifications
+
+# Dashboard
+@login_required
+def dashboard(request):
+
+    search = request.GET.get('search', '')
+    status = request.GET.get('status', '')
+
+    tasks = Task.objects.filter(user=request.user)
+
+    if search:
+        tasks = tasks.filter(
+            Q(title__icontains=search) |
+            Q(description__icontains=search)
+        )
+
+    if status:
+        tasks = tasks.filter(status=status)
+
+    total_tasks = tasks.count()
+    completed_tasks = tasks.filter(status='Completed').count()
+    pending_tasks = tasks.filter(status='Pending').count()
+
+    progress = 0
+
+    if total_tasks > 0:
+        progress = int((completed_tasks / total_tasks) * 100)
+
+    context = {
+        'tasks': tasks,
+        'total_tasks': total_tasks,
+        'completed_tasks': completed_tasks,
+        'pending_tasks': pending_tasks,
+        'progress': progress,
+    }
+
+    return render(request, 'dashboard.html', context)
+
+# Create Task
+@login_required
+def create_task(request):
+
+    if request.method == "POST":
+
+        form = TaskForm(request.POST)
+
+        if form.is_valid():
+
+            task = form.save(commit=False)
+
+            # Temporary user
+            task.user = request.user
+
+            task.save()
+
+            return redirect('dashboard')
+
+    else:
+
+        form = TaskForm()
+
+    return render(
+        request,
+        'task_form.html',
+        {
+            'form': form
+        }
+    )
+@login_required
+def edit_task(request,id):
+
+    task = get_object_or_404(
+
+    Task,
+
+    id=id,
+
+    user=request.user 
+    
+    )
+
+    if request.method=="POST":
+
+        form = TaskForm(
+            request.POST,
+            instance=task
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect('dashboard')
+
+    else:
+
+        form = TaskForm(instance=task)
+
+    return render(
+        request,
+        'task_form.html',
+        {
+            'form':form
+        }
+    )
+@login_required
+def delete_task(request, id):
+
+    task = get_object_or_404(
+
+    Task,
+
+    id=id,
+
+    user=request.user
+
+    )
+
+    task.delete()
+
+    return redirect('dashboard')
+@login_required
+def analytics(request):
+
+    return render(
+
+        request,
+
+        "tasks/analytics/dashboard.html"
+
+    )

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
+
+<div class="container mt-4">
+
+<h2>Task Calendar</h2>
+
+<div id="calendar"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+
+<script>
+
+document.addEventListener('DOMContentLoaded',function(){
+
+var calendarEl=document.getElementById('calendar');
+
+var calendar=new FullCalendar.Calendar(calendarEl,{
+eventClick:function(info){
+
+alert(
+
+"Task: "+info.event.title
+
+);
+
+},
+initialView:'dayGridMonth',
+
+events:'/calendar/events/'
+});
+
+calendar.render();
+
+});
+
+</script>
+
+{% endblock %}

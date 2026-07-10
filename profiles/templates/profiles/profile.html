@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<img
+
+src="{{ profile.image.url }}"
+
+width="180"
+
+class="rounded-circle mb-3">
+
+<h2>{{ request.user.username }}</h2>
+
+<p>{{ request.user.email }}</p>
+
+<p>{{ profile.phone }}</p>
+
+<p>{{ profile.location }}</p>
+
+<p>{{ profile.bio }}</p>
+
+<a
+
+href="{% url 'edit_profile' %}"
+
+class="btn btn-primary">
+
+Edit Profile
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
