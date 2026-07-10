@@ -20,7 +20,23 @@
 </head>
 
 <body class="bg-light">
+<div class="wrapper">
 
+{% if user.is_authenticated %}
+
+{% include 'components/sidebar.html' %}
+
+{% endif %}
+<button
+
+id="menu-button"
+
+class="btn btn-primary d-lg-none mb-3">
+
+☰ Menu
+
+</button>
+<div class="main-content">
 <!-- NAVBAR -->
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
@@ -169,8 +185,11 @@ class="btn btn-warning me-2">
 
 </footer>
 
+</div>
+
+</div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{% static 'js/theme.js' %}"></script>
+<script src="{% static 'js/sidebar.js' %}"></script>
 </body>
-
 </html>
