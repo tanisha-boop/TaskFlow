@@ -1,17 +1,25 @@
-document.addEventListener("DOMContentLoaded",function(){
+document.addEventListener("DOMContentLoaded", function () {
 
-const menu=document.getElementById("menu-button");
+    const sidebar = document.querySelector(".sidebar");
+    const menuButton = document.getElementById("menu-button");
 
-const sidebar=document.querySelector(".sidebar");
+    if (!sidebar || !menuButton) return;
 
-if(menu){
+    // Restore saved state
+    if (localStorage.getItem("sidebar") === "collapsed") {
+        sidebar.classList.add("collapsed");
+    }
 
-menu.onclick=function(){
+    menuButton.addEventListener("click", function () {
 
-sidebar.classList.toggle("active");
+        sidebar.classList.toggle("collapsed");
 
-}
+        if (sidebar.classList.contains("collapsed")) {
+            localStorage.setItem("sidebar", "collapsed");
+        } else {
+            localStorage.setItem("sidebar", "expanded");
+        }
 
-}
+    });
 
 });

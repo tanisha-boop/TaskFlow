@@ -3,34 +3,20 @@
     <div class="left-section">
 
         <button id="menu-button">
-
             ☰
-
         </button>
 
         <input
-
-        type="text"
-
-        placeholder="Search tasks...">
+            type="text"
+            placeholder="Search tasks...">
 
     </div>
 
     <div class="right-section">
 
-        <button class="notification-btn">
+        {% include "components/notification_dropdown.html" %}
 
-            🔔
-
-            <span class="notification-count">
-
-                {{ notifications|length }}
-
-            </span>
-
-        </button>
-
-{% include "components/profile_dropdown.html" %}
+        {% include "components/profile_dropdown.html" %}
 
     </div>
 

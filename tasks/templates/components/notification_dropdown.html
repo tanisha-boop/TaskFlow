@@ -1,0 +1,47 @@
+<div class="notification-dropdown">
+
+    <button class="notification-button" id="notificationButton">
+
+        <i class="bi bi-bell"></i>
+
+        {% if notifications|length > 0 %}
+            <span class="notification-badge">
+                {{ notifications|length }}
+            </span>
+        {% endif %}
+
+    </button>
+
+    <div class="notification-menu" id="notificationMenu">
+
+        <div class="notification-header">
+
+            <strong>Notifications</strong>
+
+        </div>
+
+        {% if notifications %}
+
+            {% for notification in notifications %}
+
+                <div class="notification-item">
+
+                    {{ notification.message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="notification-item">
+
+                No notifications
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
