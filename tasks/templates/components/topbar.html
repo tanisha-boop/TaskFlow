@@ -1,0 +1,43 @@
+<div class="topbar">
+
+    <div class="left-section">
+
+        <button id="menu-button">
+
+            ☰
+
+        </button>
+
+        <input
+
+        type="text"
+
+        placeholder="Search tasks...">
+
+    </div>
+
+    <div class="right-section">
+
+        <button class="notification-btn">
+
+            🔔
+
+            <span class="notification-count">
+
+                {{ notifications|length }}
+
+            </span>
+
+        </button>
+
+        <div class="profile-mini">
+
+            👤
+
+            {{ request.user.username }}
+
+        </div>
+
+    </div>
+
+</div>
