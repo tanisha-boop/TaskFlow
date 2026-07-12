@@ -2,6 +2,7 @@ from django.urls import path
 from . import views
 from .analytics import chart_data
 from .views import analytics
+
 urlpatterns = [
 
     path('', views.dashboard, name='dashboard'),
@@ -13,17 +14,15 @@ urlpatterns = [
     path('delete/<int:id>/', views.delete_task, name='delete_task'),
 
     path(
-    "analytics/data/",
-    chart_data,
-    name="chart_data"
-),
-path(
+        "analytics/data/",
+        chart_data,
+        name="chart_data"
+    ),
 
-    "analytics/",
+    path(
+        "analytics/",
+        analytics,
+        name="analytics"
+    ),
 
-    analytics,
-
-    name="analytics"
-
-),
 ]

@@ -55,7 +55,10 @@ def create_task(request):
 
     if request.method == "POST":
 
-        form = TaskForm(request.POST)
+        form = TaskForm(
+    request.POST,
+    user=request.user
+)
 
         if form.is_valid():
 
@@ -70,7 +73,9 @@ def create_task(request):
 
     else:
 
-        form = TaskForm()
+        form = TaskForm(
+    user=request.user
+)
 
     return render(
         request,
@@ -95,9 +100,10 @@ def edit_task(request,id):
     if request.method=="POST":
 
         form = TaskForm(
-            request.POST,
-            instance=task
-        )
+    request.POST,
+    instance=task,
+    user=request.user
+)
 
         if form.is_valid():
 
@@ -107,7 +113,10 @@ def edit_task(request,id):
 
     else:
 
-        form = TaskForm(instance=task)
+        form = TaskForm(
+    instance=task,
+    user=request.user
+)
 
     return render(
         request,

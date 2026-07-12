@@ -1,0 +1,15 @@
+tasks/templates/base.html
+tasks/templates/base_backup.html
+tasks/templates/components/notification_dropdown.html
+tasks/templates/components/profile_dropdown.html
+tasks/templates/components/sidebar.html
+tasks/templates/components/sidebar_phase23_10_backup.html
+tasks/templates/components/topbar.html
+tasks/templates/dashboard.html
+tasks/templates/dashboard_phase25_backup.html
+tasks/templates/dashboard_phase26_layout_backup.html
+tasks/templates/dashboard_phase27_search_backup.html
+tasks/templates/dashboard_phase28_table_backup.html
+tasks/templates/dashboard_phase29_backup.html
+tasks/templates/task_form.html
+tasks/templates/tasks/analytics/dashboard.html

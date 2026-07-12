@@ -4,15 +4,27 @@ from . import views
 urlpatterns = [
 
     path(
-        '',
+        "",
         views.category_list,
-        name='category_list'
+        name="category_list"
     ),
 
     path(
-        'create/',
+        "create/",
         views.create_category,
-        name='create_category'
+        name="create_category"
+    ),
+
+    path(
+        "<int:pk>/edit/",
+        views.update_category,
+        name="update_category"
+    ),
+
+    path(
+        "<int:pk>/delete/",
+        views.delete_category,
+        name="delete_category"
     ),
 
 ]

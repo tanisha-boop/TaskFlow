@@ -1,0 +1,37 @@
+<div class="profile-dropdown">
+
+    <button class="profile-button" id="profileButton">
+
+        <i class="bi bi-person-circle"></i>
+
+        {{ request.user.username }}
+
+        <i class="bi bi-chevron-down"></i>
+
+    </button>
+
+    <div class="dropdown-menu-custom" id="profileMenu">
+
+        <a href="/profile/">
+            <i class="bi bi-person"></i>
+            My Profile
+        </a>
+
+        <a href="#">
+            <i class="bi bi-gear"></i>
+            Account Settings
+        </a>
+
+        <button id="theme-toggle" class="dropdown-item-custom">
+            <i class="bi bi-moon"></i>
+            Dark Mode
+        </button>
+
+        <a href="{% url 'logout' %}">
+            <i class="bi bi-box-arrow-right"></i>
+            Logout
+        </a>
+
+    </div>
+
+</div>

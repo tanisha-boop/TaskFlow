@@ -1,0 +1,7 @@
+tasks/static/js/active-link.js
+tasks/static/js/animations.js
+tasks/static/js/notification-dropdown.js
+tasks/static/js/profile-dropdown.js
+tasks/static/js/sidebar.js
+tasks/static/js/sidebar_phase23_9_backup.js
+tasks/static/js/theme.js
