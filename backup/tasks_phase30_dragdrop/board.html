@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<h2 class="mb-4">
+
+📋 Kanban Board
+
+</h2>
+
+<div class="row">
+
+<!-- Pending -->
+
+<div class="col-lg-6">
+
+<div class="kanban-column">
+
+<h4>
+
+🟡 Pending
+
+<span class="badge bg-warning text-dark">
+
+{{ pending_tasks|length }}
+
+</span>
+
+</h4>
+
+{% for task in pending_tasks %}
+
+<div class="kanban-card">
+
+<h5>
+
+{{ task.title }}
+
+</h5>
+
+<p>
+
+{{ task.description|truncatechars:80 }}
+
+</p>
+
+<div class="d-flex justify-content-between align-items-center">
+
+<span class="badge bg-primary">
+
+{{ task.priority }}
+
+</span>
+
+<a
+
+href="{% url 'toggle_status' task.id %}"
+
+class="btn btn-success btn-sm">
+
+Complete
+
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-light">
+
+No pending tasks.
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- Completed -->
+
+<div class="col-lg-6">
+
+<div class="kanban-column">
+
+<h4>
+
+✅ Completed
+
+<span class="badge bg-success">
+
+{{ completed_tasks|length }}
+
+</span>
+
+</h4>
+
+{% for task in completed_tasks %}
+
+<div class="kanban-card completed">
+
+<h5>
+
+{{ task.title }}
+
+</h5>
+
+<p>
+
+{{ task.description|truncatechars:80 }}
+
+</p>
+
+<div class="d-flex justify-content-between align-items-center">
+
+<span class="badge bg-success">
+
+Completed
+
+</span>
+
+<a
+
+href="{% url 'toggle_status' task.id %}"
+
+class="btn btn-warning btn-sm">
+
+Undo
+
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-light">
+
+No completed tasks.
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

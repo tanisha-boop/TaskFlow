@@ -2,6 +2,9 @@
 
 {% block content %}
 
+<h3>Pending Count: {{ pending_tasks|length }}</h3>
+<h3>Completed Count: {{ completed_tasks|length }}</h3>
+
 <div class="container-fluid">
 
 <h2 class="mb-4">
@@ -16,7 +19,11 @@
 
 <div class="col-lg-6">
 
-<div class="kanban-column">
+<div
+
+class="kanban-column"
+
+data-status="Pending">
 
 <h4>
 
@@ -32,7 +39,13 @@
 
 {% for task in pending_tasks %}
 
-<div class="kanban-card">
+<div
+
+class="kanban-card"
+
+draggable="true"
+
+data-task="{{ task.id }}">
 
 <h5>
 
@@ -86,8 +99,11 @@ No pending tasks.
 
 <div class="col-lg-6">
 
-<div class="kanban-column">
+<div
 
+class="kanban-column"
+
+data-status="Completed">
 <h4>
 
 ✅ Completed
@@ -101,8 +117,13 @@ No pending tasks.
 </h4>
 
 {% for task in completed_tasks %}
+<div
 
-<div class="kanban-card completed">
+class="kanban-card completed"
+
+draggable="true"
+
+data-task="{{ task.id }}">
 
 <h5>
 

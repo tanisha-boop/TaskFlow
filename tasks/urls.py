@@ -34,4 +34,9 @@ path(
     views.kanban_board,
     name="kanban_board"
 ),
+path(
+    "kanban/update/",
+    views.update_task_status,
+    name="update_task_status",
+),
 ]

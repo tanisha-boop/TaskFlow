@@ -13,6 +13,8 @@ from django.db.models import Q
 from tasks.services.notifications import get_notifications
 
 from datetime import date, timedelta
+
+from django.http import JsonResponse
 # Dashboard
 @login_required
 def dashboard(request):
@@ -198,12 +200,47 @@ def toggle_status(request, id):
 @login_required
 def kanban_board(request):
 
+    pending_tasks = Task.objects.filter(
+        user=request.user,
+        status="Pending"
+    ).order_by("due_date")
+
+    completed_tasks = Task.objects.filter(
+        user=request.user,
+        status="Completed"
+    ).order_by("-updated_at")
+
+    context = {
+        "pending_tasks": pending_tasks,
+        "completed_tasks": completed_tasks,
+    }
+
     return render(
         request,
         "tasks/kanban/board.html",
-        {
-            "pending_tasks": [],
-            "completed_tasks": [],
-        },
+        context
     )
+@login_required
+def update_task_status(request):
 
+    if request.method == "POST":
+
+        task_id = request.POST.get("task_id")
+        status = request.POST.get("status")
+
+        task = get_object_or_404(
+            Task,
+            id=task_id,
+            user=request.user
+        )
+
+        task.status = status
+        task.save()
+
+        return JsonResponse({
+            "success": True
+        })
+
+    return JsonResponse({
+        "success": False
+    })
