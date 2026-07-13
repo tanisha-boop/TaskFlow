@@ -29,4 +29,9 @@ path(
     views.toggle_status,
     name="toggle_status",
 ),
+path(
+    "kanban/",
+    views.kanban_board,
+    name="kanban_board"
+),
 ]

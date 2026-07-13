@@ -1,0 +1,209 @@
+from django.shortcuts import render, redirect, get_object_or_404
+
+from .models import Task
+
+from .forms import TaskForm
+
+from django.contrib.auth.models import User
+
+from django.contrib.auth.decorators import login_required
+
+from django.db.models import Q
+
+from tasks.services.notifications import get_notifications
+
+from datetime import date, timedelta
+# Dashboard
+@login_required
+def dashboard(request):
+
+    search = request.GET.get('search', '')
+    status = request.GET.get('status', '')
+
+    tasks = Task.objects.filter(user=request.user)
+
+    if search:
+        tasks = tasks.filter(
+            Q(title__icontains=search) |
+            Q(description__icontains=search)
+        )
+
+    if status:
+        tasks = tasks.filter(status=status)
+
+    # Due date status
+    today = date.today()
+    tomorrow = today + timedelta(days=1)
+
+    for task in tasks:
+
+        if task.due_date < today:
+            task.due_status = "Overdue"
+
+        elif task.due_date == today:
+            task.due_status = "Today"
+
+        elif task.due_date == tomorrow:
+            task.due_status = "Tomorrow"
+
+        else:
+            task.due_status = "Upcoming"
+
+    total_tasks = tasks.count()
+    completed_tasks = tasks.filter(status='Completed').count()
+    pending_tasks = tasks.filter(status='Pending').count()
+
+    progress = 0
+
+    if total_tasks > 0:
+        progress = int((completed_tasks / total_tasks) * 100)
+
+    context = {
+        'tasks': tasks,
+        'total_tasks': total_tasks,
+        'completed_tasks': completed_tasks,
+        'pending_tasks': pending_tasks,
+        'progress': progress,
+    }
+
+    return render(request, 'dashboard.html', context)
+
+# Create Task
+@login_required
+def create_task(request):
+
+    if request.method == "POST":
+
+        form = TaskForm(
+    request.POST,
+    user=request.user
+)
+
+        if form.is_valid():
+
+            task = form.save(commit=False)
+
+            # Temporary user
+            task.user = request.user
+
+            task.save()
+
+            return redirect('dashboard')
+
+    else:
+
+        form = TaskForm(
+    user=request.user
+)
+
+    return render(
+        request,
+        'task_form.html',
+        {
+            'form': form
+        }
+    )
+@login_required
+def edit_task(request,id):
+
+    task = get_object_or_404(
+
+    Task,
+
+    id=id,
+
+    user=request.user 
+    
+    )
+
+    if request.method=="POST":
+
+        form = TaskForm(
+    request.POST,
+    instance=task,
+    user=request.user
+)
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect('dashboard')
+
+    else:
+
+        form = TaskForm(
+    instance=task,
+    user=request.user
+)
+
+    return render(
+        request,
+        'task_form.html',
+        {
+            'form':form
+        }
+    )
+@login_required
+def delete_task(request, id):
+
+    task = get_object_or_404(
+
+    Task,
+
+    id=id,
+
+    user=request.user
+
+    )
+
+    task.delete()
+
+    return redirect('dashboard')
+@login_required
+def analytics(request):
+
+    return render(
+
+        request,
+
+        "tasks/analytics/dashboard.html"
+
+    )
+@login_required
+def toggle_status(request, id):
+
+    task = get_object_or_404(
+
+        Task,
+
+        id=id,
+
+        user=request.user
+
+    )
+
+    if task.status == "Pending":
+
+        task.status = "Completed"
+
+    else:
+
+        task.status = "Pending"
+
+    task.save()
+
+    return redirect("dashboard")
+
+@login_required
+def kanban_board(request):
+
+    return render(
+        request,
+        "tasks/kanban/board.html",
+        {
+            "pending_tasks": [],
+            "completed_tasks": [],
+        },
+    )
+

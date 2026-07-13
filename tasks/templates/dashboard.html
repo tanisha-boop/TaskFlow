@@ -118,7 +118,13 @@ value="Pending"
 Pending
 
 </option>
+<option
+value="In Progress"
+{% if request.GET.status == "In Progress" %}selected{% endif %}>
 
+In Progress
+
+</option>
 <option
 value="Completed"
 {% if request.GET.status == "Completed" %}selected{% endif %}>
@@ -258,6 +264,14 @@ Low
 <span class="badge bg-success">
 
 Completed
+
+</span>
+
+{% elif task.status == "In Progress" %}
+
+<span class="badge bg-info text-dark">
+
+In Progress
 
 </span>
 

@@ -194,3 +194,16 @@ def toggle_status(request, id):
     task.save()
 
     return redirect("dashboard")
+
+@login_required
+def kanban_board(request):
+
+    return render(
+        request,
+        "tasks/kanban/board.html",
+        {
+            "pending_tasks": [],
+            "completed_tasks": [],
+        },
+    )
+
