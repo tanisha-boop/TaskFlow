@@ -196,6 +196,44 @@ def toggle_status(request, id):
     task.save()
 
     return redirect("dashboard")
+@login_required
+def dashboard_stats(request):
+
+    tasks = Task.objects.filter(
+        user=request.user
+    )
+
+    total = tasks.count()
+
+    completed = tasks.filter(
+        status="Completed"
+    ).count()
+
+    pending = tasks.filter(
+        status="Pending"
+    ).count()
+
+    progress = 0
+
+    if total > 0:
+
+        progress = int(
+
+            completed / total * 100
+
+        )
+
+    return JsonResponse({
+
+        "total": total,
+
+        "completed": completed,
+
+        "pending": pending,
+
+        "progress": progress
+
+    })
 
 @login_required
 def kanban_board(request):

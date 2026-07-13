@@ -39,4 +39,13 @@ path(
     views.update_task_status,
     name="update_task_status",
 ),
+path(
+
+    "dashboard/stats/",
+
+    views.dashboard_stats,
+
+    name="dashboard_stats",
+
+),
 ]
