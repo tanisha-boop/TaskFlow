@@ -24,5 +24,9 @@ urlpatterns = [
         analytics,
         name="analytics"
     ),
-
+path(
+    "toggle/<int:id>/",
+    views.toggle_status,
+    name="toggle_status",
+),
 ]

@@ -151,3 +151,27 @@ def analytics(request):
         "tasks/analytics/dashboard.html"
 
     )
+@login_required
+def toggle_status(request, id):
+
+    task = get_object_or_404(
+
+        Task,
+
+        id=id,
+
+        user=request.user
+
+    )
+
+    if task.status == "Pending":
+
+        task.status = "Completed"
+
+    else:
+
+        task.status = "Pending"
+
+    task.save()
+
+    return redirect("dashboard")

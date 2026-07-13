@@ -281,8 +281,38 @@ Pending
 <td>
 
 <a
+href="{% url 'toggle_status' task.id %}"
+class="btn btn-success btn-sm">
+
+{% if task.status == "Pending" %}
+
+<i class="bi bi-check2-circle"></i>
+
+{% else %}
+
+<i class="bi bi-arrow-counterclockwise"></i>
+
+{% endif %}
+
+</a>
+
+<a
 href="{% url 'edit_task' task.id %}"
-class="btn btn-sm btn-warning">
+class="btn btn-warning btn-sm">
+
+<i class="bi bi-pencil"></i>
+
+</a>
+
+<a
+href="{% url 'delete_task' task.id %}"
+class="btn btn-danger btn-sm">
+
+<i class="bi bi-trash"></i>
+
+</a>
+
+</td>
 
 <i class="bi bi-pencil"></i>
 
