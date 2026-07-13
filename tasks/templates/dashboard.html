@@ -167,6 +167,7 @@ Search
 <th>Status</th>
 
 <th>Due Date</th>
+<th>Due Status</th>
 
 <th width="170">Actions</th>
 
@@ -280,6 +281,44 @@ Pending
 
 <td>
 
+{% if task.due_status == "Overdue" %}
+
+<span class="badge bg-danger">
+
+🔴 Overdue
+
+</span>
+
+{% elif task.due_status == "Today" %}
+
+<span class="badge bg-warning text-dark">
+
+🟠 Due Today
+
+</span>
+
+{% elif task.due_status == "Tomorrow" %}
+
+<span class="badge bg-info text-dark">
+
+🟡 Tomorrow
+
+</span>
+
+{% else %}
+
+<span class="badge bg-success">
+
+🟢 Upcoming
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
 <a
 href="{% url 'toggle_status' task.id %}"
 class="btn btn-success btn-sm">
@@ -334,7 +373,7 @@ class="btn btn-sm btn-danger">
 
 <tr>
 
-<td colspan="6" class="text-center">
+<td colspan="7" class="text-center">
 
 No tasks found.
 

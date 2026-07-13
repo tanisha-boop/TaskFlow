@@ -12,6 +12,7 @@ from django.db.models import Q
 
 from tasks.services.notifications import get_notifications
 
+from datetime import date, timedelta
 # Dashboard
 @login_required
 def dashboard(request):
@@ -29,6 +30,24 @@ def dashboard(request):
 
     if status:
         tasks = tasks.filter(status=status)
+
+    # Due date status
+    today = date.today()
+    tomorrow = today + timedelta(days=1)
+
+    for task in tasks:
+
+        if task.due_date < today:
+            task.due_status = "Overdue"
+
+        elif task.due_date == today:
+            task.due_status = "Today"
+
+        elif task.due_date == tomorrow:
+            task.due_status = "Tomorrow"
+
+        else:
+            task.due_status = "Upcoming"
 
     total_tasks = tasks.count()
     completed_tasks = tasks.filter(status='Completed').count()

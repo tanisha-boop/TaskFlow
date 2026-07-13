@@ -1,0 +1,355 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+        <div class="dashboard-header">
+
+    <div class="dashboard-title">
+
+        <h2>Dashboard</h2>
+
+        <p>Manage all your tasks in one place.</p>
+
+    </div>
+
+    <div>
+
+        <a href="{% url 'create_task' %}" class="btn btn-primary">
+
+            <i class="bi bi-plus-lg"></i>
+
+            New Task
+
+        </a>
+
+    </div>
+
+</div>
+
+{% if notifications %}
+
+<div class="mb-4">
+
+{% for notification in notifications %}
+
+<div class="alert alert-{{ notification.type }}">
+
+{{ notification.message }}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endif %} 
+
+            <!-- Dashboard Cards -->
+
+           <div class="stats-grid">
+
+    <div class="stat-card">
+
+        <h6>Total Tasks</h6>
+
+        <h2>{{ total_tasks }}</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h6>Completed</h6>
+
+        <h2>{{ completed_tasks }}</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h6>Pending</h6>
+
+        <h2>{{ pending_tasks }}</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h6>Progress</h6>
+
+        <h2>{{ progress }}%</h2>
+
+    </div>
+
+</div>
+
+            <!-- Search -->
+
+<div class="search-card">
+
+<form method="GET">
+
+<div class="row g-3">
+
+<div class="col-lg-7">
+
+<input
+type="text"
+name="search"
+class="form-control"
+placeholder="🔍 Search task title or description..."
+value="{{ request.GET.search }}">
+
+</div>
+
+<div class="col-lg-3">
+
+<select
+name="status"
+class="form-select">
+
+<option value="">All Status</option>
+
+<option
+value="Pending"
+{% if request.GET.status == "Pending" %}selected{% endif %}>
+
+Pending
+
+</option>
+
+<option
+value="Completed"
+{% if request.GET.status == "Completed" %}selected{% endif %}>
+
+Completed
+
+</option>
+
+</select>
+
+</div>
+
+<div class="col-lg-2">
+
+<button
+class="btn btn-primary w-100">
+
+<i class="bi bi-search"></i>
+
+Search
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+            <!-- Tasks Table -->
+<div class="table-card">
+
+<table class="table align-middle">
+
+<thead class="table-light">
+
+<tr>
+
+<th>Category</th>
+
+<th>Task</th>
+
+<th>Priority</th>
+
+<th>Status</th>
+
+<th>Due Date</th>
+
+<th width="170">Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for task in tasks %}
+
+<tr>
+
+<td>
+
+{% if task.category %}
+
+<span
+class="badge"
+style="background:{{ task.category.color }};color:white;padding:8px 12px;">
+
+<i class="bi {{ task.category.icon }}"></i>
+
+{{ task.category.name }}
+
+</span>
+
+{% else %}
+
+<span class="text-muted">
+
+No Category
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<strong>{{ task.title }}</strong>
+
+<br>
+
+<small class="text-muted">
+
+{{ task.description|truncatechars:60 }}
+
+</small>
+
+</td>
+
+<td>
+
+{% if task.priority == "High" %}
+
+<span class="badge bg-danger">
+
+High
+
+</span>
+
+{% elif task.priority == "Medium" %}
+
+<span class="badge bg-warning text-dark">
+
+Medium
+
+</span>
+
+{% else %}
+
+<span class="badge bg-success">
+
+Low
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if task.status == "Completed" %}
+
+<span class="badge bg-success">
+
+Completed
+
+</span>
+
+{% else %}
+
+<span class="badge bg-secondary">
+
+Pending
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{{ task.due_date }}
+
+</td>
+
+<td>
+
+<a
+href="{% url 'toggle_status' task.id %}"
+class="btn btn-success btn-sm">
+
+{% if task.status == "Pending" %}
+
+<i class="bi bi-check2-circle"></i>
+
+{% else %}
+
+<i class="bi bi-arrow-counterclockwise"></i>
+
+{% endif %}
+
+</a>
+
+<a
+href="{% url 'edit_task' task.id %}"
+class="btn btn-warning btn-sm">
+
+<i class="bi bi-pencil"></i>
+
+</a>
+
+<a
+href="{% url 'delete_task' task.id %}"
+class="btn btn-danger btn-sm">
+
+<i class="bi bi-trash"></i>
+
+</a>
+
+</td>
+
+<i class="bi bi-pencil"></i>
+
+</a>
+
+<a
+href="{% url 'delete_task' task.id %}"
+class="btn btn-sm btn-danger">
+
+<i class="bi bi-trash"></i>
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="6" class="text-center">
+
+No tasks found.
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+     
+</div>
+
+{% endblock %}
