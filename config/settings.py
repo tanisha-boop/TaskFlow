@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'categories',
     'calendar_app',
     'profiles',
+    'tags',
 ]
 
 MIDDLEWARE = [
