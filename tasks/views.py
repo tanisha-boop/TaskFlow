@@ -326,3 +326,41 @@ def export_tasks_csv(request):
         ])
 
     return response
+@login_required
+def import_tasks_csv(request):
+
+    if request.method == "POST":
+
+        csv_file = request.FILES["csv_file"]
+
+        decoded = csv_file.read().decode("utf-8").splitlines()
+
+        reader = csv.DictReader(decoded)
+
+        for row in reader:
+
+            Task.objects.create(
+
+                user=request.user,
+
+                title=row["Title"],
+
+                description="",
+
+                priority=row["Priority"],
+
+                status=row["Status"],
+
+                due_date=row["Due Date"]
+
+            )
+
+        return redirect("dashboard")
+
+    return render(
+
+        request,
+
+        "tasks/import_csv.html"
+
+    )

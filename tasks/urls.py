@@ -53,4 +53,9 @@ path(
     views.export_tasks_csv,
     name="export_tasks_csv",
 ),
+path(
+    "import/",
+    views.import_tasks_csv,
+    name="import_tasks_csv",
+),
 ]

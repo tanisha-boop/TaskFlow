@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2>
+
+Import CSV
+
+</h2>
+
+<form
+
+method="POST"
+
+enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<input
+
+type="file"
+
+name="csv_file"
+
+class="form-control"
+
+accept=".csv"
+
+required>
+
+<br>
+
+<button
+
+class="btn btn-primary">
+
+Upload CSV
+
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}
