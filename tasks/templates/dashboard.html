@@ -54,32 +54,28 @@
 
         <h6>Total Tasks</h6>
 
-        <h2>{{ total_tasks }}</h2>
-
+<h2 id="totalTasks">{{ total_tasks }}</h2>
     </div>
 
     <div class="stat-card">
 
         <h6>Completed</h6>
 
-        <h2>{{ completed_tasks }}</h2>
-
+<h2 id="completedTasks">{{ completed_tasks }}</h2>
     </div>
 
     <div class="stat-card">
 
         <h6>Pending</h6>
 
-        <h2>{{ pending_tasks }}</h2>
-
+<h2 id="pendingTasks">{{ pending_tasks }}</h2>
     </div>
 
     <div class="stat-card">
 
         <h6>Progress</h6>
 
-        <h2>{{ progress }}%</h2>
-
+<h2 id="progressValue">{{ progress }}%</h2>
     </div>
 
 </div>
@@ -99,7 +95,10 @@ type="text"
 name="search"
 class="form-control"
 placeholder="🔍 Search task title or description..."
-value="{{ request.GET.search }}">
+value="{{ request.GET.search }}"
+id="liveSearch"
+>
+
 
 </div>
 
@@ -181,7 +180,7 @@ Search
 
 </thead>
 
-<tbody>
+<tbody id="taskTable">
 
 {% for task in tasks %}
 

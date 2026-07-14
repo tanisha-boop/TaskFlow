@@ -77,9 +77,17 @@ columns.forEach(column => {
 
         .then(response => response.json())
 
-        .then(data => {
+.then(data=>{
 
-            console.log(data);
+    console.log(data);
+
+    if(typeof loadDashboardStats==="function"){
+
+        loadDashboardStats();
+
+    }
+
+});
 
         });
 
