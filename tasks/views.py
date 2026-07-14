@@ -15,6 +15,8 @@ from tasks.services.notifications import get_notifications
 from datetime import date, timedelta
 
 from django.http import JsonResponse
+import csv
+from django.http import HttpResponse
 # Dashboard
 @login_required
 def dashboard(request):
@@ -282,3 +284,45 @@ def update_task_status(request):
     return JsonResponse({
         "success": False
     })
+@login_required
+def export_tasks_csv(request):
+
+    response = HttpResponse(
+        content_type="text/csv"
+    )
+
+    response["Content-Disposition"] = (
+        'attachment; filename="tasks.csv"'
+    )
+
+    writer = csv.writer(response)
+
+    writer.writerow([
+        "Title",
+        "Category",
+        "Priority",
+        "Status",
+        "Due Date"
+    ])
+
+    tasks = Task.objects.filter(
+        user=request.user
+    )
+
+    for task in tasks:
+
+        writer.writerow([
+
+            task.title,
+
+            task.category.name if task.category else "",
+
+            task.priority,
+
+            task.status,
+
+            task.due_date
+
+        ])
+
+    return response

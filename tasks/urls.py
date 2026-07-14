@@ -48,4 +48,9 @@ path(
     name="dashboard_stats",
 
 ),
+path(
+    "export/",
+    views.export_tasks_csv,
+    name="export_tasks_csv",
+),
 ]
