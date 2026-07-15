@@ -1,41 +1,47 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function(){
 
     const button = document.getElementById("theme-toggle");
 
-    const currentTheme = localStorage.getItem("theme");
+    const savedTheme = localStorage.getItem("theme");
 
-    if (currentTheme === "dark") {
+
+    if(savedTheme === "dark"){
 
         document.body.classList.add("dark-mode");
 
-        if (button) {
-            button.innerHTML = "☀️ Light";
+        if(button){
+            button.innerHTML="☀️ Light";
         }
 
     }
 
-    if (button) {
 
-        button.addEventListener("click", function () {
+    if(button){
+
+        button.addEventListener("click",function(){
 
             document.body.classList.toggle("dark-mode");
 
-            if (document.body.classList.contains("dark-mode")) {
 
-                localStorage.setItem("theme", "dark");
+            if(document.body.classList.contains("dark-mode")){
 
-                button.innerHTML = "☀️ Light";
+                localStorage.setItem("theme","dark");
 
-            } else {
+                button.innerHTML="☀️ Light";
 
-                localStorage.setItem("theme", "light");
+            }
 
-                button.innerHTML = "🌙 Dark";
+            else{
+
+                localStorage.setItem("theme","light");
+
+                button.innerHTML="🌙 Dark";
 
             }
 
         });
 
     }
+
 
 });

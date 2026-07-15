@@ -1,0 +1,27 @@
+body::before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+background:
+
+radial-gradient(
+circle at top left,
+rgba(99,102,241,.12),
+transparent 35%
+),
+
+radial-gradient(
+circle at bottom right,
+rgba(79,70,229,.10),
+transparent 40%
+);
+
+pointer-events:none;
+
+z-index:-1;
+
+}
