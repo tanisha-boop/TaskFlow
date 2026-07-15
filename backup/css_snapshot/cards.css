@@ -1,0 +1,23 @@
+.glass-card{
+
+background:var(--surface);
+
+backdrop-filter:blur(20px);
+
+-webkit-backdrop-filter:blur(20px);
+
+border:1px solid var(--border);
+
+border-radius:var(--radius);
+
+box-shadow:var(--shadow);
+
+transition:var(--transition);
+
+}
+
+.glass-card:hover{
+
+transform:translateY(-3px);
+
+}
