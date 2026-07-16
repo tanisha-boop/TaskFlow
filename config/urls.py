@@ -47,7 +47,10 @@ path(
     "accounts/",
     include("django.contrib.auth.urls"),
 ),
-
+path(
+    "activity/",
+    include("activity.urls")
+),
 ]
 
 if settings.DEBUG:

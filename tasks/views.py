@@ -1,3 +1,5 @@
+from activity.services.logger import log_activity
+
 from django.shortcuts import render, redirect, get_object_or_404
 
 from .models import Task
@@ -120,6 +122,11 @@ def create_task(request):
 
             task.save()
 
+            log_activity(
+                request.user,
+                f'Created task "{task.title}"'
+            )
+
             return redirect('dashboard')
 
     else:
@@ -160,6 +167,11 @@ def edit_task(request,id):
 
             form.save()
 
+            log_activity(
+                request.user,
+                f'Edited task "{task.title}"'
+            )
+
             return redirect('dashboard')
 
     else:
@@ -190,6 +202,11 @@ def delete_task(request, id):
     )
 
     task.delete()
+
+    log_activity(
+        request.user,
+        f'Deleted task "{task.title}"'
+    )
 
     return redirect('dashboard')
 @login_required
@@ -281,9 +298,20 @@ def kanban_board(request):
     status="Completed"
     ).order_by("-updated_at")
 
+    recent_tasks = Task.objects.filter(
+    user=request.user
+    ).order_by("-created_at")[:5]
+
+    upcoming_tasks = Task.objects.filter(
+    user=request.user,
+    status="Pending"
+    ).order_by("due_date")[:5]
+
     context = {
         "pending_tasks": pending_tasks,
         "completed_tasks": completed_tasks,
+        "recent_tasks": recent_tasks,
+        "upcoming_tasks": upcoming_tasks,
     }
 
     return render(
@@ -412,6 +440,11 @@ def archive_task(request, id):
     task.archived = True
 
     task.save()
+
+    log_activity(
+        request.user,
+        f'Archived task "{task.title}"'
+    )
 
     return redirect("dashboard")
 @login_required

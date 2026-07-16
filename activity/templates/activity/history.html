@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="mb-4">Activity History</h2>
+
+<div class="list-group">
+
+{% for activity in activities %}
+
+<div class="list-group-item">
+
+<strong>{{ activity.action }}</strong>
+
+<br>
+
+<small class="text-muted">
+
+{{ activity.created_at }}
+
+</small>
+
+</div>
+
+{% empty %}
+
+<div class="list-group-item">
+
+No activity yet.
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

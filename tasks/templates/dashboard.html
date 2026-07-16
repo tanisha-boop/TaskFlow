@@ -521,4 +521,112 @@ Next
 
 </div>
 
+<hr class="my-5">
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<div class="card shadow-sm">
+
+<div class="card-body">
+
+<h5 class="mb-3">
+
+🕒 Recently Created Tasks
+
+</h5>
+
+<ul class="list-group">
+
+{% for task in recent_tasks %}
+
+<li class="list-group-item">
+
+<a href="{% url 'task_detail' task.id %}">
+
+{{ task.title }}
+
+</a>
+
+<br>
+
+<small class="text-muted">
+
+{{ task.created_at }}
+
+</small>
+
+</li>
+
+{% empty %}
+
+<li class="list-group-item">
+
+No recent tasks.
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="card shadow-sm">
+
+<div class="card-body">
+
+<h5 class="mb-3">
+
+📅 Upcoming Deadlines
+
+</h5>
+
+<ul class="list-group">
+
+{% for task in upcoming_tasks %}
+
+<li class="list-group-item">
+
+<strong>
+
+{{ task.title }}
+
+</strong>
+
+<br>
+
+Due:
+
+{{ task.due_date }}
+
+</li>
+
+{% empty %}
+
+<li class="list-group-item">
+
+No upcoming deadlines.
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
 {% endblock %}
