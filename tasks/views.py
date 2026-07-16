@@ -447,6 +447,7 @@ def archive_task(request, id):
     )
 
     return redirect("dashboard")
+
 @login_required
 def archived_tasks(request):
 
@@ -460,17 +461,69 @@ def archived_tasks(request):
 
     return render(
 
-    request,
+        request,
 
-    "tasks/archive.html",
+        "tasks/archive.html",
 
-    {
+        {
 
-        "tasks": tasks
+            "tasks": tasks
 
-    }
+        }
 
-)
+    )
+
+
+@login_required
+def restore_task(request, id):
+
+    task = get_object_or_404(
+
+        Task,
+
+        id=id,
+
+        user=request.user
+
+    )
+
+    task.archived = False
+
+    task.save()
+
+    log_activity(
+
+        request.user,
+
+        f'Restored task "{task.title}"'
+
+    )
+
+    return redirect("archived_tasks")
+
+    task = get_object_or_404(
+
+        Task,
+
+        id=id,
+
+        user=request.user
+
+    )
+
+    task.archived = False
+
+    task.save()
+
+    log_activity(
+
+        request.user,
+
+        f'Restored task "{task.title}"'
+
+    )
+
+    return redirect("archived_tasks")
 
 
 @login_required

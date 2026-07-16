@@ -24,6 +24,8 @@ Archived Tasks
 
 <th>Due Date</th>
 
+<th>Action</th>
+
 </tr>
 
 </thead>
@@ -34,13 +36,45 @@ Archived Tasks
 
 <tr>
 
-<td>{{ task.title }}</td>
+<td>
 
-<td>{{ task.priority }}</td>
+{{ task.title }}
 
-<td>{{ task.status }}</td>
+</td>
 
-<td>{{ task.due_date }}</td>
+<td>
+
+{{ task.priority }}
+
+</td>
+
+<td>
+
+{{ task.status }}
+
+</td>
+
+<td>
+
+{{ task.due_date }}
+
+</td>
+
+<td>
+
+<a
+
+href="{% url 'restore_task' task.id %}"
+
+class="btn btn-success btn-sm">
+
+<i class="bi bi-arrow-counterclockwise"></i>
+
+Restore
+
+</a>
+
+</td>
 
 </tr>
 
@@ -48,7 +82,7 @@ Archived Tasks
 
 <tr>
 
-<td colspan="4">
+<td colspan="5">
 
 No archived tasks.
 

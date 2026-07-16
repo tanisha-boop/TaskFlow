@@ -69,17 +69,25 @@ path(
 ),
 
 path(
-
     "archived/",
-
     views.archived_tasks,
-
     name="archived_tasks",
 
 ),
+
+path(
+
+    "restore/<int:id>/",
+
+    views.restore_task,
+
+    name="restore_task",
+
+),
+
 path(
     "task/<int:id>/",
-    
+
     views.task_detail,
 
     name="task_detail",
