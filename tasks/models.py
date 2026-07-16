@@ -54,5 +54,9 @@ class Task(models.Model):
         auto_now=True
     )
 
+    archived = models.BooleanField(
+    default=False
+    )
+
     def __str__(self):
         return self.title

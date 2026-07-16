@@ -10,6 +10,8 @@ from django.contrib.auth.decorators import login_required
 
 from django.db.models import Q
 
+from django.core.paginator import Paginator
+
 from tasks.services.notifications import get_notifications
 
 from datetime import date, timedelta
@@ -23,9 +25,9 @@ def dashboard(request):
 
     search = request.GET.get('search', '')
     status = request.GET.get('status', '')
-
-    tasks = Task.objects.filter(user=request.user)
-
+    priority = request.GET.get("priority", "")
+    sort = request.GET.get("sort", "-created_at")
+    tasks = Task.objects.filter(user=request.user,archived=False)
     if search:
         tasks = tasks.filter(
             Q(title__icontains=search) |
@@ -34,6 +36,8 @@ def dashboard(request):
 
     if status:
         tasks = tasks.filter(status=status)
+    if priority:
+        tasks = tasks.filter(priority=priority)
 
     # Due date status
     today = date.today()
@@ -53,9 +57,32 @@ def dashboard(request):
         else:
             task.due_status = "Upcoming"
 
-    total_tasks = tasks.count()
-    completed_tasks = tasks.filter(status='Completed').count()
-    pending_tasks = tasks.filter(status='Pending').count()
+    tasks = tasks.order_by(sort)
+    paginator = Paginator(tasks, 8)
+    page_number = request.GET.get("page")
+    tasks = paginator.get_page(page_number)
+    total_tasks = Task.objects.filter(
+    user=request.user,
+    archived=False
+    ).count()
+
+    completed_tasks = Task.objects.filter(
+    user=request.user,
+    archived=False,
+    status="Completed"
+    ).count()
+
+    pending_tasks = Task.objects.filter(
+    user=request.user,
+    archived=False,
+    status="Pending"
+    ).count()
+
+    in_progress_tasks = Task.objects.filter(
+    user=request.user,
+    archived=False,
+    status="In Progress"
+    ).count()
 
     progress = 0
 
@@ -67,6 +94,7 @@ def dashboard(request):
         'total_tasks': total_tasks,
         'completed_tasks': completed_tasks,
         'pending_tasks': pending_tasks,
+        "in_progress_tasks": in_progress_tasks,
         'progress': progress,
     }
 
@@ -202,7 +230,8 @@ def toggle_status(request, id):
 def dashboard_stats(request):
 
     tasks = Task.objects.filter(
-        user=request.user
+        user=request.user,
+        archived=False
     )
 
     total = tasks.count()
@@ -241,13 +270,15 @@ def dashboard_stats(request):
 def kanban_board(request):
 
     pending_tasks = Task.objects.filter(
-        user=request.user,
-        status="Pending"
+    user=request.user,
+    archived=False,
+    status="Pending"
     ).order_by("due_date")
 
     completed_tasks = Task.objects.filter(
-        user=request.user,
-        status="Completed"
+    user=request.user,
+    archived=False,
+    status="Completed"
     ).order_by("-updated_at")
 
     context = {
@@ -306,8 +337,9 @@ def export_tasks_csv(request):
     ])
 
     tasks = Task.objects.filter(
-        user=request.user
-    )
+    user=request.user,
+    archived=False
+)
 
     for task in tasks:
 
@@ -363,4 +395,64 @@ def import_tasks_csv(request):
 
         "tasks/import_csv.html"
 
+    )
+@login_required
+def archive_task(request, id):
+
+    task = get_object_or_404(
+
+        Task,
+
+        id=id,
+
+        user=request.user
+
+    )
+
+    task.archived = True
+
+    task.save()
+
+    return redirect("dashboard")
+@login_required
+def archived_tasks(request):
+
+    tasks = Task.objects.filter(
+
+        user=request.user,
+
+        archived=True
+
+    )
+
+    return render(
+
+    request,
+
+    "tasks/archive.html",
+
+    {
+
+        "tasks": tasks
+
+    }
+
+)
+
+
+@login_required
+def task_detail(request, id):
+
+    task = get_object_or_404(
+        Task,
+        id=id,
+        user=request.user
+    )
+
+    return render(
+        request,
+        "tasks/task_detail.html",
+        {
+            "task": task
+        }
     )

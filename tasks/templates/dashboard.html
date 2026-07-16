@@ -57,31 +57,32 @@
 
             <!-- Dashboard Cards -->
 
-           <div class="stats-grid">
+<div class="stats-grid">
 
 <div class="stat-card glass-card">
-        <h6>Total Tasks</h6>
-
-<h2 id="totalTasks">{{ total_tasks }}</h2>
-    </div>
-
-<div class="stat-card glass-card">
-        <h6>Completed</h6>
-
-<h2 id="completedTasks">{{ completed_tasks }}</h2>
-    </div>
+    <h6>Total Tasks</h6>
+    <h2 id="totalTasks">{{ total_tasks }}</h2>
+</div>
 
 <div class="stat-card glass-card">
-        <h6>Pending</h6>
-
-<h2 id="pendingTasks">{{ pending_tasks }}</h2>
-    </div>
+    <h6>Completed</h6>
+    <h2 id="completedTasks">{{ completed_tasks }}</h2>
+</div>
 
 <div class="stat-card glass-card">
-        <h6>Progress</h6>
+    <h6>In Progress</h6>
+    <h2>{{ in_progress_tasks }}</h2>
+</div>
 
-<h2 id="progressValue">{{ progress }}%</h2>
-    </div>
+<div class="stat-card glass-card">
+    <h6>Pending</h6>
+    <h2 id="pendingTasks">{{ pending_tasks }}</h2>
+</div>
+
+<div class="stat-card glass-card">
+    <h6>Progress</h6>
+    <h2 id="progressValue">{{ progress }}%</h2>
+</div>
 
 </div>
 
@@ -92,66 +93,123 @@
 
 <div class="row g-3">
 
-<div class="col-lg-7">
+    <div class="col-lg-4">
 
-<input
-type="text"
-name="search"
-class="form-control"
-placeholder="🔍 Search task title or description..."
-value="{{ request.GET.search }}"
-id="liveSearch"
->
+        <input
+        type="text"
+        name="search"
+        class="form-control"
+        placeholder="🔍 Search task title or description..."
+        value="{{ request.GET.search|default:'' }}"
+        id="liveSearch">
 
+    </div>
 
-</div>
+    <!-- Status -->
+    <div class="col-lg-2">
 
-<div class="col-lg-3">
+        <select
+        name="status"
+        class="form-select">
 
-<select
-name="status"
-class="form-select">
+            <option value="">All Status</option>
 
-<option value="">All Status</option>
+            <option value="Pending"
+            {% if request.GET.status == "Pending" %}selected{% endif %}>
+            Pending
+            </option>
 
-<option
-value="Pending"
-{% if request.GET.status == "Pending" %}selected{% endif %}>
+            <option value="In Progress"
+            {% if request.GET.status == "In Progress" %}selected{% endif %}>
+            In Progress
+            </option>
 
-Pending
+            <option value="Completed"
+            {% if request.GET.status == "Completed" %}selected{% endif %}>
+            Completed
+            </option>
 
-</option>
-<option
-value="In Progress"
-{% if request.GET.status == "In Progress" %}selected{% endif %}>
+        </select>
 
-In Progress
+    </div>
 
-</option>
-<option
-value="Completed"
-{% if request.GET.status == "Completed" %}selected{% endif %}>
+    <!-- Priority -->
+    <div class="col-lg-2">
 
-Completed
+        <select
+        name="priority"
+        class="form-select">
 
-</option>
+            <option value="">Priority</option>
 
-</select>
+            <option value="High"
+            {% if request.GET.priority == "High" %}selected{% endif %}>
+            High
+            </option>
 
-</div>
+            <option value="Medium"
+            {% if request.GET.priority == "Medium" %}selected{% endif %}>
+            Medium
+            </option>
 
-<div class="col-lg-2">
+            <option value="Low"
+            {% if request.GET.priority == "Low" %}selected{% endif %}>
+            Low
+            </option>
 
-<button
-class="btn btn-primary w-100">
+        </select>
 
-<i class="bi bi-search"></i>
+    </div>
 
-Search
+    <!-- Sort -->
+    <div class="col-lg-2">
 
-</button>
+        <select
+        name="sort"
+        class="form-select">
 
-</div>
+            <option value="-created_at"
+            {% if request.GET.sort == "-created_at" %}selected{% endif %}>
+            Newest
+            </option>
+
+            <option value="created_at"
+            {% if request.GET.sort == "created_at" %}selected{% endif %}>
+            Oldest
+            </option>
+
+            <option value="due_date"
+            {% if request.GET.sort == "due_date" %}selected{% endif %}>
+            Due Date
+            </option>
+
+            <option value="priority"
+            {% if request.GET.sort == "priority" %}selected{% endif %}>
+            Priority
+            </option>
+
+            <option value="title"
+            {% if request.GET.sort == "title" %}selected{% endif %}>
+            A-Z
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- Search Button -->
+    <div class="col-lg-2">
+
+        <button
+        class="btn btn-primary w-100">
+
+            <i class="bi bi-search"></i>
+
+            Search
+
+        </button>
+
+    </div>
 
 </div>
 
@@ -218,7 +276,17 @@ No Category
 
 <td>
 
-<strong>{{ task.title }}</strong>
+<strong>
+
+<a
+href="{% url 'task_detail' task.id %}"
+class="text-decoration-none">
+
+{{ task.title }}
+
+</a>
+
+</strong>
 
 <br>
 
@@ -362,6 +430,14 @@ class="btn btn-warning btn-sm">
 </a>
 
 <a
+href="{% url 'archive_task' task.id %}"
+class="btn btn-sm btn-secondary">
+
+<i class="bi bi-archive"></i>
+
+</a>
+
+<a
 href="{% url 'delete_task' task.id %}"
 class="btn btn-danger btn-sm">
 
@@ -391,8 +467,58 @@ No tasks found.
 
 </table>
 
-</div>
-     
+<nav class="mt-4">
+
+<ul class="pagination justify-content-center">
+
+{% if tasks.has_previous %}
+
+<li class="page-item">
+
+<a
+class="page-link"
+href="?page={{ tasks.previous_page_number }}&search={{ request.GET.search }}&status={{ request.GET.status }}&priority={{ request.GET.priority }}&sort={{ request.GET.sort }}">
+Previous
+</a>
+
+</li>
+
+{% endif %}
+
+{% for num in tasks.paginator.page_range %}
+
+<li class="page-item {% if tasks.number == num %}active{% endif %}">
+
+<a
+class="page-link"
+href="?page={{ num }}&search={{ request.GET.search }}&status={{ request.GET.status }}&priority={{ request.GET.priority }}&sort={{ request.GET.sort }}">
+
+{{ num }}
+
+</a>
+
+</li>
+
+{% endfor %}
+
+{% if tasks.has_next %}
+
+<li class="page-item">
+
+<a
+class="page-link"
+href="?page={{ tasks.next_page_number }}&search={{ request.GET.search }}&status={{ request.GET.status }}&priority={{ request.GET.priority }}&sort={{ request.GET.sort }}">
+Next
+</a>
+
+</li>
+
+{% endif %}
+
+</ul>
+
+</nav>
+
 </div>
 
 {% endblock %}

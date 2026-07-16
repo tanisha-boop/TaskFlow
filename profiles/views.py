@@ -81,3 +81,13 @@ def edit_profile(request):
         }
 
     )
+@login_required
+def settings(request):
+
+    return render(
+
+        request,
+
+        "profiles/settings.html"
+
+    )

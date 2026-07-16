@@ -58,4 +58,30 @@ path(
     views.import_tasks_csv,
     name="import_tasks_csv",
 ),
+path(
+
+    "archive/<int:id>/",
+
+    views.archive_task,
+
+    name="archive_task",
+
+),
+
+path(
+
+    "archived/",
+
+    views.archived_tasks,
+
+    name="archived_tasks",
+
+),
+path(
+    "task/<int:id>/",
+    
+    views.task_detail,
+
+    name="task_detail",
+),
 ]

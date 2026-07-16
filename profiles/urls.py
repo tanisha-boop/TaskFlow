@@ -23,5 +23,13 @@ views.edit_profile,
 name='edit_profile'
 
 ),
+path(
 
+    "settings/",
+
+    views.settings,
+
+    name="settings",
+
+),
 ]

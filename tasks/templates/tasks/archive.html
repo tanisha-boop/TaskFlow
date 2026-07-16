@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="mb-4">
+
+Archived Tasks
+
+</h2>
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>Title</th>
+
+<th>Priority</th>
+
+<th>Status</th>
+
+<th>Due Date</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for task in tasks %}
+
+<tr>
+
+<td>{{ task.title }}</td>
+
+<td>{{ task.priority }}</td>
+
+<td>{{ task.status }}</td>
+
+<td>{{ task.due_date }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4">
+
+No archived tasks.
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}
