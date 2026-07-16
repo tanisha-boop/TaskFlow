@@ -1,308 +1,528 @@
 .
-./.DS_Store
-./.git
-./.git/COMMIT_EDITMSG
-./.git/HEAD
-./.git/config
-./.git/description
-./.git/hooks
-./.git/hooks/applypatch-msg.sample
-./.git/hooks/commit-msg.sample
-./.git/hooks/fsmonitor-watchman.sample
-./.git/hooks/post-update.sample
-./.git/hooks/pre-applypatch.sample
-./.git/hooks/pre-commit.sample
-./.git/hooks/pre-merge-commit.sample
-./.git/hooks/pre-push.sample
-./.git/hooks/pre-rebase.sample
-./.git/hooks/pre-receive.sample
-./.git/hooks/prepare-commit-msg.sample
-./.git/hooks/push-to-checkout.sample
-./.git/hooks/update.sample
-./.git/index
-./.git/info
-./.git/info/exclude
-./.git/info/refs
-./.git/logs
-./.git/logs/HEAD
-./.git/logs/refs
-./.git/objects
-./.git/objects/06
-./.git/objects/08
-./.git/objects/0b
-./.git/objects/0e
-./.git/objects/0f
-./.git/objects/14
-./.git/objects/15
-./.git/objects/1b
-./.git/objects/1c
-./.git/objects/1e
-./.git/objects/1f
-./.git/objects/20
-./.git/objects/21
-./.git/objects/22
-./.git/objects/23
-./.git/objects/26
-./.git/objects/27
-./.git/objects/28
-./.git/objects/2c
-./.git/objects/2f
-./.git/objects/32
-./.git/objects/39
-./.git/objects/3c
-./.git/objects/3e
-./.git/objects/3f
-./.git/objects/46
-./.git/objects/49
-./.git/objects/4c
-./.git/objects/52
-./.git/objects/53
-./.git/objects/56
-./.git/objects/57
-./.git/objects/5b
-./.git/objects/62
-./.git/objects/65
-./.git/objects/66
-./.git/objects/6f
-./.git/objects/70
-./.git/objects/71
-./.git/objects/75
-./.git/objects/7a
-./.git/objects/7b
-./.git/objects/7e
-./.git/objects/80
-./.git/objects/87
-./.git/objects/89
-./.git/objects/91
-./.git/objects/93
-./.git/objects/9c
-./.git/objects/9d
-./.git/objects/a4
-./.git/objects/a6
-./.git/objects/a7
-./.git/objects/ab
-./.git/objects/ac
-./.git/objects/b3
-./.git/objects/b4
-./.git/objects/b5
-./.git/objects/b6
-./.git/objects/b7
-./.git/objects/b8
-./.git/objects/b9
-./.git/objects/bc
-./.git/objects/c1
-./.git/objects/c8
-./.git/objects/cc
-./.git/objects/ce
-./.git/objects/d1
-./.git/objects/d5
-./.git/objects/d8
-./.git/objects/e0
-./.git/objects/e7
-./.git/objects/e8
-./.git/objects/ec
-./.git/objects/ed
-./.git/objects/ee
-./.git/objects/ef
-./.git/objects/f8
-./.git/objects/info
-./.git/objects/pack
-./.git/packed-refs
-./.git/refs
-./.git/refs/heads
-./.git/refs/tags
-./accounts
-./accounts/.DS_Store
-./accounts/__init__.py
-./accounts/__pycache__
-./accounts/__pycache__/__init__.cpython-312.pyc
-./accounts/__pycache__/admin.cpython-312.pyc
-./accounts/__pycache__/apps.cpython-312.pyc
-./accounts/__pycache__/forms.cpython-312.pyc
-./accounts/__pycache__/models.cpython-312.pyc
-./accounts/__pycache__/urls.cpython-312.pyc
-./accounts/__pycache__/views.cpython-312.pyc
-./accounts/admin.py
-./accounts/apps.py
-./accounts/forms.py
-./accounts/migrations
-./accounts/migrations/__init__.py
-./accounts/migrations/__pycache__
-./accounts/models.py
-./accounts/templates
-./accounts/templates/registration
-./accounts/tests.py
-./accounts/urls.py
-./accounts/views.py
-./backup
-./backup/categories_phase25
-./backup/categories_phase25/forms.py
-./backup/categories_phase25/models.py
-./backup/categories_phase25/urls.py
-./backup/categories_phase25/views.py
-./backup/style_backup.css
-./calendar_app
-./calendar_app/__init__.py
-./calendar_app/__pycache__
-./calendar_app/__pycache__/__init__.cpython-312.pyc
-./calendar_app/__pycache__/admin.cpython-312.pyc
-./calendar_app/__pycache__/api.cpython-312.pyc
-./calendar_app/__pycache__/apps.cpython-312.pyc
-./calendar_app/__pycache__/models.cpython-312.pyc
-./calendar_app/__pycache__/urls.cpython-312.pyc
-./calendar_app/__pycache__/views.cpython-312.pyc
-./calendar_app/admin.py
-./calendar_app/api.py
-./calendar_app/apps.py
-./calendar_app/migrations
-./calendar_app/migrations/__init__.py
-./calendar_app/migrations/__pycache__
-./calendar_app/models.py
-./calendar_app/templates
-./calendar_app/templates/calendar_app
-./calendar_app/tests.py
-./calendar_app/urls.py
-./calendar_app/views.py
-./categories
-./categories/__init__.py
-./categories/__pycache__
-./categories/__pycache__/__init__.cpython-312.pyc
-./categories/__pycache__/admin.cpython-312.pyc
-./categories/__pycache__/apps.cpython-312.pyc
-./categories/__pycache__/forms.cpython-312.pyc
-./categories/__pycache__/models.cpython-312.pyc
-./categories/__pycache__/urls.cpython-312.pyc
-./categories/__pycache__/views.cpython-312.pyc
-./categories/admin.py
-./categories/apps.py
-./categories/forms.py
-./categories/migrations
-./categories/migrations/0001_initial.py
-./categories/migrations/0002_alter_category_options_category_color_category_icon_and_more.py
-./categories/migrations/__init__.py
-./categories/migrations/__pycache__
-./categories/models.py
-./categories/templates
-./categories/templates/categories
-./categories/tests.py
-./categories/urls.py
-./categories/views.py
-./config
-./config/__init__.py
-./config/__pycache__
-./config/__pycache__/__init__.cpython-312.pyc
-./config/__pycache__/settings.cpython-312.pyc
-./config/__pycache__/urls.cpython-312.pyc
-./config/__pycache__/wsgi.cpython-312.pyc
-./config/asgi.py
-./config/settings.py
-./config/urls.py
-./config/wsgi.py
-./db.sqlite3
-./manage.py
-./media
-./media/profiles
-./profiles
-./profiles/__init__.py
-./profiles/__pycache__
-./profiles/__pycache__/__init__.cpython-312.pyc
-./profiles/__pycache__/admin.cpython-312.pyc
-./profiles/__pycache__/apps.cpython-312.pyc
-./profiles/__pycache__/forms.cpython-312.pyc
-./profiles/__pycache__/models.cpython-312.pyc
-./profiles/__pycache__/urls.cpython-312.pyc
-./profiles/__pycache__/views.cpython-312.pyc
-./profiles/admin.py
-./profiles/apps.py
-./profiles/forms.py
-./profiles/migrations
-./profiles/migrations/0001_initial.py
-./profiles/migrations/__init__.py
-./profiles/migrations/__pycache__
-./profiles/models.py
-./profiles/templates
-./profiles/templates/profiles
-./profiles/tests.py
-./profiles/urls.py
-./profiles/views.py
-./project_tree.txt
-./recovery_backup
-./recovery_backup/static_20260712_221500
-./recovery_backup/static_20260712_221500/css
-./recovery_backup/static_20260712_221500/js
-./recovery_backup/templates_20260712_221455
-./recovery_backup/templates_20260712_221455/base.html
-./recovery_backup/templates_20260712_221455/base_backup.html
-./recovery_backup/templates_20260712_221455/components
-./recovery_backup/templates_20260712_221455/dashboard.html
-./recovery_backup/templates_20260712_221455/dashboard_phase25_backup.html
-./recovery_backup/templates_20260712_221455/dashboard_phase26_layout_backup.html
-./recovery_backup/templates_20260712_221455/dashboard_phase27_search_backup.html
-./recovery_backup/templates_20260712_221455/dashboard_phase28_table_backup.html
-./recovery_backup/templates_20260712_221455/dashboard_phase29_backup.html
-./recovery_backup/templates_20260712_221455/task_form.html
-./recovery_backup/templates_20260712_221455/tasks
-./tasks
-./tasks/__init__.py
-./tasks/__pycache__
-./tasks/__pycache__/__init__.cpython-312.pyc
-./tasks/__pycache__/admin.cpython-312.pyc
-./tasks/__pycache__/analytics.cpython-312.pyc
-./tasks/__pycache__/apps.cpython-312.pyc
-./tasks/__pycache__/forms.cpython-312.pyc
-./tasks/__pycache__/models.cpython-312.pyc
-./tasks/__pycache__/urls.cpython-312.pyc
-./tasks/__pycache__/views.cpython-312.pyc
-./tasks/admin.py
-./tasks/analytics.py
-./tasks/apps.py
-./tasks/context_processors
-./tasks/context_processors/__pycache__
-./tasks/context_processors/notifications.py
-./tasks/forms.py
-./tasks/migrations
-./tasks/migrations/0001_initial.py
-./tasks/migrations/0002_task_category.py
-./tasks/migrations/__init__.py
-./tasks/migrations/__pycache__
-./tasks/models.py
-./tasks/services
-./tasks/services/__pycache__
-./tasks/services/notifications.py
-./tasks/static
-./tasks/static/css
-./tasks/static/js
-./tasks/templates
-./tasks/templates/base.html
-./tasks/templates/base_backup.html
-./tasks/templates/components
-./tasks/templates/dashboard.html
-./tasks/templates/dashboard_phase25_backup.html
-./tasks/templates/dashboard_phase26_layout_backup.html
-./tasks/templates/dashboard_phase27_search_backup.html
-./tasks/templates/dashboard_phase28_table_backup.html
-./tasks/templates/dashboard_phase29_backup.html
-./tasks/templates/task_form.html
-./tasks/templates/tasks
-./tasks/tests.py
-./tasks/urls.py
-./tasks/views.py
-./venv
-./venv/bin
-./venv/bin/Activate.ps1
-./venv/bin/activate
-./venv/bin/activate.csh
-./venv/bin/activate.fish
-./venv/bin/django-admin
-./venv/bin/pip
-./venv/bin/pip3
-./venv/bin/pip3.12
-./venv/bin/python
-./venv/bin/python3
-./venv/bin/python3.12
-./venv/bin/sqlformat
-./venv/include
-./venv/include/python3.12
-./venv/lib
-./venv/lib/python3.12
-./venv/pyvenv.cfg
+├── .DS_Store
+├── .env
+├── .gitignore
+├── .vscode
+│   └── settings.json
+├── Procfile
+├── accounts
+│   ├── .DS_Store
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── migrations
+│   │   └── __init__.py
+│   ├── models.py
+│   ├── templates
+│   │   └── registration
+│   │       ├── login.html
+│   │       ├── password_reset_complete.html
+│   │       ├── password_reset_confirm.html
+│   │       ├── password_reset_done.html
+│   │       ├── password_reset_form.html
+│   │       └── register.html
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+├── activity
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── migrations
+│   │   ├── 0001_initial.py
+│   │   └── __init__.py
+│   ├── models.py
+│   ├── services
+│   │   ├── __init__.py
+│   │   └── logger.py
+│   ├── templates
+│   │   └── activity
+│   │       └── history.html
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+├── backup
+│   ├── categories_phase25
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── css_history
+│   │   ├── dashboard_backup.css
+│   │   ├── dashboard_phase23_8_backup.css
+│   │   ├── dashboard_phase26_backup.css
+│   │   ├── dashboard_phase29_backup.css
+│   │   ├── dashboard_phase30_topbar_backup.css
+│   │   ├── sidebar_backup.css
+│   │   ├── sidebar_phase23_10_icons_backup.css
+│   │   ├── sidebar_phase23_7_backup.css
+│   │   ├── sidebar_phase23_9_backup.css
+│   │   └── style_backup.css
+│   ├── css_snapshot
+│   │   ├── analytics.css
+│   │   ├── animations.css
+│   │   ├── background.css
+│   │   ├── base.css
+│   │   ├── cards.css
+│   │   ├── darkmode.css
+│   │   ├── dashboard.css
+│   │   ├── glass.css
+│   │   ├── kanban.css
+│   │   ├── layout.css
+│   │   ├── responsive.css
+│   │   ├── sidebar-fixed.css
+│   │   ├── sidebar.css
+│   │   ├── style.css
+│   │   ├── topbar.css
+│   │   └── variables.css
+│   ├── dashboard_phase27
+│   │   └── dashboard.html
+│   ├── layout_fix
+│   │   ├── base.html
+│   │   ├── dashboard.css
+│   │   ├── dashboard.html
+│   │   ├── glass.css
+│   │   ├── sidebar.css
+│   │   └── style.css
+│   ├── phase31
+│   │   ├── dashboard.html
+│   │   ├── kanban.js
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── phase31_live_dashboard
+│   │   ├── dashboard.html
+│   │   ├── kanban.js
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── phase32_profile_system
+│   │   ├── base.html
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   └── views.py
+│   ├── style_backup.css
+│   ├── tasks_phase26
+│   │   ├── admin.py
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   └── views.py
+│   ├── tasks_phase26_complete
+│   │   ├── admin.py
+│   │   ├── forms.py
+│   │   └── views.py
+│   ├── tasks_phase27
+│   │   ├── dashboard.html
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── tasks_phase28
+│   │   ├── dashboard.html
+│   │   └── views.py
+│   ├── tasks_phase29
+│   │   ├── analytics.py
+│   │   └── views.py
+│   ├── tasks_phase29_chartjs
+│   │   ├── analytics.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── tasks_phase30
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── tasks_phase30_ajax
+│   │   ├── kanban.js
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── tasks_phase30_database
+│   │   └── kanban.js
+│   ├── tasks_phase30_dragdrop
+│   │   ├── board.html
+│   │   ├── kanban.css
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── tasks_phase30_dragdrop_ajax
+│   │   └── kanban.js
+│   └── tasks_phase30_status
+│       ├── dashboard.html
+│       ├── forms.py
+│       ├── models.py
+│       └── views.py
+├── calendar_app
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── api.py
+│   ├── apps.py
+│   ├── migrations
+│   │   └── __init__.py
+│   ├── models.py
+│   ├── templates
+│   │   └── calendar_app
+│   │       └── calendar.html
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+├── categories
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── migrations
+│   │   ├── 0001_initial.py
+│   │   ├── 0002_alter_category_options_category_color_category_icon_and_more.py
+│   │   └── __init__.py
+│   ├── models.py
+│   ├── templates
+│   │   └── categories
+│   │       ├── category_confirm_delete.html
+│   │       ├── category_form.html
+│   │       └── category_list.html
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+├── config
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── css_files.txt
+├── js_files.txt
+├── manage.py
+├── profiles
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── migrations
+│   │   ├── 0001_initial.py
+│   │   ├── 0002_remove_profile_image_profile_avatar_profile_website_and_more.py
+│   │   └── __init__.py
+│   ├── models.py
+│   ├── templates
+│   │   └── profiles
+│   │       ├── edit_profile.html
+│   │       ├── profile.html
+│   │       └── settings.html
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+├── project_tree.txt
+├── recovery_backup
+│   ├── static_20260712_221500
+│   │   ├── css
+│   │   │   ├── animations.css
+│   │   │   ├── base.css
+│   │   │   ├── darkmode.css
+│   │   │   ├── dashboard.css
+│   │   │   ├── dashboard_backup.css
+│   │   │   ├── dashboard_phase23_8_backup.css
+│   │   │   ├── dashboard_phase26_backup.css
+│   │   │   ├── dashboard_phase29_backup.css
+│   │   │   ├── dashboard_phase30_topbar_backup.css
+│   │   │   ├── glass.css
+│   │   │   ├── responsive.css
+│   │   │   ├── sidebar.css
+│   │   │   ├── sidebar_backup.css
+│   │   │   ├── sidebar_phase23_10_icons_backup.css
+│   │   │   ├── sidebar_phase23_7_backup.css
+│   │   │   ├── sidebar_phase23_9_backup.css
+│   │   │   ├── style.css
+│   │   │   └── style_backup.css
+│   │   └── js
+│   │       ├── active-link.js
+│   │       ├── animations.js
+│   │       ├── notification-dropdown.js
+│   │       ├── profile-dropdown.js
+│   │       ├── sidebar.js
+│   │       ├── sidebar_phase23_9_backup.js
+│   │       └── theme.js
+│   └── templates_20260712_221455
+│       ├── base.html
+│       ├── base_backup.html
+│       ├── components
+│       │   ├── notification_dropdown.html
+│       │   ├── profile_dropdown.html
+│       │   ├── sidebar.html
+│       │   ├── sidebar_phase23_10_backup.html
+│       │   └── topbar.html
+│       ├── dashboard.html
+│       ├── dashboard_phase25_backup.html
+│       ├── dashboard_phase26_layout_backup.html
+│       ├── dashboard_phase27_search_backup.html
+│       ├── dashboard_phase28_table_backup.html
+│       ├── dashboard_phase29_backup.html
+│       ├── task_form.html
+│       └── tasks
+│           └── analytics
+│               └── dashboard.html
+├── requirements.txt
+├── runtime.txt
+├── staticfiles
+│   ├── admin
+│   │   ├── css
+│   │   │   ├── autocomplete.css
+│   │   │   ├── base.css
+│   │   │   ├── changelists.css
+│   │   │   ├── dark_mode.css
+│   │   │   ├── dashboard.css
+│   │   │   ├── forms.css
+│   │   │   ├── login.css
+│   │   │   ├── nav_sidebar.css
+│   │   │   ├── responsive.css
+│   │   │   ├── responsive_rtl.css
+│   │   │   ├── rtl.css
+│   │   │   ├── unusable_password_field.css
+│   │   │   ├── vendor
+│   │   │   │   └── select2
+│   │   │   │       ├── LICENSE-SELECT2.md
+│   │   │   │       ├── select2.css
+│   │   │   │       └── select2.min.css
+│   │   │   └── widgets.css
+│   │   ├── img
+│   │   │   ├── README.md
+│   │   │   ├── calendar-icons.svg
+│   │   │   ├── icon-addlink.svg
+│   │   │   ├── icon-alert-dark.svg
+│   │   │   ├── icon-alert.svg
+│   │   │   ├── icon-calendar.svg
+│   │   │   ├── icon-changelink.svg
+│   │   │   ├── icon-clock.svg
+│   │   │   ├── icon-debug-dark.svg
+│   │   │   ├── icon-debug.svg
+│   │   │   ├── icon-deletelink.svg
+│   │   │   ├── icon-hidelink.svg
+│   │   │   ├── icon-info-dark.svg
+│   │   │   ├── icon-info.svg
+│   │   │   ├── icon-no-dark.svg
+│   │   │   ├── icon-no.svg
+│   │   │   ├── icon-unknown-alt.svg
+│   │   │   ├── icon-unknown.svg
+│   │   │   ├── icon-viewlink.svg
+│   │   │   ├── icon-yes-dark.svg
+│   │   │   ├── icon-yes.svg
+│   │   │   ├── inline-delete.svg
+│   │   │   ├── search.svg
+│   │   │   ├── selector-icons.svg
+│   │   │   ├── sorting-icons.svg
+│   │   │   ├── tooltag-add.svg
+│   │   │   └── tooltag-arrowright.svg
+│   │   └── js
+│   │       ├── SelectBox.js
+│   │       ├── SelectFilter2.js
+│   │       ├── actions.js
+│   │       ├── admin
+│   │       │   ├── DateTimeShortcuts.js
+│   │       │   └── RelatedObjectLookups.js
+│   │       ├── autocomplete.js
+│   │       ├── calendar.js
+│   │       ├── cancel.js
+│   │       ├── change_form.js
+│   │       ├── core.js
+│   │       ├── filters.js
+│   │       ├── inlines.js
+│   │       ├── jquery.init.js
+│   │       ├── nav_sidebar.js
+│   │       ├── popup_response.js
+│   │       ├── prepopulate.js
+│   │       ├── prepopulate_init.js
+│   │       ├── theme.js
+│   │       ├── urlify.js
+│   │       └── vendor
+│   │           ├── jquery
+│   │           │   ├── LICENSE.txt
+│   │           │   ├── jquery.js
+│   │           │   └── jquery.min.js
+│   │           ├── select2
+│   │           │   ├── LICENSE.md
+│   │           │   ├── i18n
+│   │           │   │   ├── af.js
+│   │           │   │   ├── ar.js
+│   │           │   │   ├── az.js
+│   │           │   │   ├── bg.js
+│   │           │   │   ├── bn.js
+│   │           │   │   ├── bs.js
+│   │           │   │   ├── ca.js
+│   │           │   │   ├── cs.js
+│   │           │   │   ├── da.js
+│   │           │   │   ├── de.js
+│   │           │   │   ├── dsb.js
+│   │           │   │   ├── el.js
+│   │           │   │   ├── en.js
+│   │           │   │   ├── es.js
+│   │           │   │   ├── et.js
+│   │           │   │   ├── eu.js
+│   │           │   │   ├── fa.js
+│   │           │   │   ├── fi.js
+│   │           │   │   ├── fr.js
+│   │           │   │   ├── gl.js
+│   │           │   │   ├── he.js
+│   │           │   │   ├── hi.js
+│   │           │   │   ├── hr.js
+│   │           │   │   ├── hsb.js
+│   │           │   │   ├── hu.js
+│   │           │   │   ├── hy.js
+│   │           │   │   ├── id.js
+│   │           │   │   ├── is.js
+│   │           │   │   ├── it.js
+│   │           │   │   ├── ja.js
+│   │           │   │   ├── ka.js
+│   │           │   │   ├── km.js
+│   │           │   │   ├── ko.js
+│   │           │   │   ├── lt.js
+│   │           │   │   ├── lv.js
+│   │           │   │   ├── mk.js
+│   │           │   │   ├── ms.js
+│   │           │   │   ├── nb.js
+│   │           │   │   ├── ne.js
+│   │           │   │   ├── nl.js
+│   │           │   │   ├── pl.js
+│   │           │   │   ├── ps.js
+│   │           │   │   ├── pt-BR.js
+│   │           │   │   ├── pt.js
+│   │           │   │   ├── ro.js
+│   │           │   │   ├── ru.js
+│   │           │   │   ├── sk.js
+│   │           │   │   ├── sl.js
+│   │           │   │   ├── sq.js
+│   │           │   │   ├── sr-Cyrl.js
+│   │           │   │   ├── sr.js
+│   │           │   │   ├── sv.js
+│   │           │   │   ├── th.js
+│   │           │   │   ├── tk.js
+│   │           │   │   ├── tr.js
+│   │           │   │   ├── uk.js
+│   │           │   │   ├── vi.js
+│   │           │   │   ├── zh-CN.js
+│   │           │   │   └── zh-TW.js
+│   │           │   ├── select2.full.js
+│   │           │   └── select2.full.min.js
+│   │           └── xregexp
+│   │               ├── LICENSE.txt
+│   │               ├── xregexp.js
+│   │               └── xregexp.min.js
+│   ├── css
+│   │   ├── analytics.css
+│   │   ├── animations.css
+│   │   ├── background.css
+│   │   ├── base.css
+│   │   ├── cards.css
+│   │   ├── darkmode.css
+│   │   ├── dashboard.css
+│   │   ├── dashboard_backup.css
+│   │   ├── dashboard_phase23_8_backup.css
+│   │   ├── dashboard_phase26_backup.css
+│   │   ├── dashboard_phase29_backup.css
+│   │   ├── dashboard_phase30_topbar_backup.css
+│   │   ├── glass.css
+│   │   ├── kanban.css
+│   │   ├── layout.css
+│   │   ├── responsive.css
+│   │   ├── sidebar-fixed.css
+│   │   ├── sidebar.css
+│   │   ├── sidebar_backup.css
+│   │   ├── sidebar_phase23_10_icons_backup.css
+│   │   ├── sidebar_phase23_7_backup.css
+│   │   ├── sidebar_phase23_9_backup.css
+│   │   ├── style.css
+│   │   ├── style_backup.css
+│   │   ├── topbar.css
+│   │   └── variables.css
+│   ├── css.zip
+│   └── js
+│       ├── active-link.js
+│       ├── animations.js
+│       ├── dashboard.js
+│       ├── kanban.js
+│       ├── live-search.js
+│       ├── notification-dropdown.js
+│       ├── profile-dropdown.js
+│       ├── sidebar.js
+│       ├── sidebar_phase23_9_backup.js
+│       └── theme.js
+├── tags
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── migrations
+│   │   ├── 0001_initial.py
+│   │   └── __init__.py
+│   ├── models.py
+│   ├── tests.py
+│   └── views.py
+├── tasks
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── analytics.py
+│   ├── apps.py
+│   ├── context_processors
+│   │   └── notifications.py
+│   ├── forms.py
+│   ├── migrations
+│   │   ├── 0001_initial.py
+│   │   ├── 0002_task_category.py
+│   │   ├── 0003_alter_task_status.py
+│   │   ├── 0004_task_archived.py
+│   │   └── __init__.py
+│   ├── models.py
+│   ├── services
+│   │   └── notifications.py
+│   ├── static
+│   │   ├── css
+│   │   │   ├── analytics.css
+│   │   │   ├── animations.css
+│   │   │   ├── background.css
+│   │   │   ├── base.css
+│   │   │   ├── cards.css
+│   │   │   ├── darkmode.css
+│   │   │   ├── dashboard.css
+│   │   │   ├── glass.css
+│   │   │   ├── kanban.css
+│   │   │   ├── layout.css
+│   │   │   ├── responsive.css
+│   │   │   ├── sidebar-fixed.css
+│   │   │   ├── sidebar.css
+│   │   │   ├── style.css
+│   │   │   ├── topbar.css
+│   │   │   └── variables.css
+│   │   ├── css.zip
+│   │   └── js
+│   │       ├── active-link.js
+│   │       ├── animations.js
+│   │       ├── dashboard.js
+│   │       ├── kanban.js
+│   │       ├── live-search.js
+│   │       ├── notification-dropdown.js
+│   │       ├── profile-dropdown.js
+│   │       ├── sidebar.js
+│   │       ├── sidebar_phase23_9_backup.js
+│   │       └── theme.js
+│   ├── templates
+│   │   ├── base.html
+│   │   ├── base_backup.html
+│   │   ├── components
+│   │   │   ├── empty_state.html
+│   │   │   ├── notification_dropdown.html
+│   │   │   ├── profile_dropdown.html
+│   │   │   ├── sidebar.html
+│   │   │   ├── sidebar_phase23_10_backup.html
+│   │   │   ├── topbar.html
+│   │   │   └── topbar_phase31_backup.html
+│   │   ├── dashboard.html
+│   │   ├── dashboard_phase25_backup.html
+│   │   ├── dashboard_phase26_layout_backup.html
+│   │   ├── dashboard_phase27_search_backup.html
+│   │   ├── dashboard_phase28_table_backup.html
+│   │   ├── dashboard_phase29_backup.html
+│   │   ├── task_form.html
+│   │   └── tasks
+│   │       ├── analytics
+│   │       │   └── dashboard.html
+│   │       ├── archive.html
+│   │       ├── import_csv.html
+│   │       ├── kanban
+│   │       │   └── board.html
+│   │       └── task_detail.html
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+└── template_files.txt
+
+82 directories, 444 files
