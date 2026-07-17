@@ -92,5 +92,3 @@ columns.forEach(column => {
         });
 
     });
-
-});
