@@ -9,68 +9,96 @@
         <h2>Categories</h2>
 
         <a href="{% url 'create_category' %}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i>
             New Category
         </a>
 
     </div>
 
-    <table class="table">
+    <div class="card shadow-sm">
 
-        <thead>
+        <div class="card-body">
 
-            <tr>
+            <table class="table align-middle">
 
-                <th>Name</th>
+                <thead>
 
-                <th>Actions</th>
+                    <tr>
+                        <th>Icon</th>
+                        <th>Name</th>
+                        <th>Color</th>
+                        <th>Actions</th>
+                    </tr>
 
-            </tr>
+                </thead>
 
-        </thead>
+                <tbody>
 
-        <tbody>
+                {% for category in categories %}
 
-        {% for category in categories %}
+                    <tr>
 
-            <tr>
+                        <td>
+                            <i
+                                class="bi {{ category.icon }}"
+                                style="font-size:24px;color:{{ category.color }}">
+                            </i>
+                        </td>
 
-                <td>{{ category.name }}</td>
+                        <td>
+                            {{ category.name }}
+                        </td>
 
-                <td>
+                        <td>
 
-                    <a href="{% url 'update_category' category.id %}" class="btn btn-warning btn-sm">
+                            <span
+                                style="
+                                    display:inline-block;
+                                    width:24px;
+                                    height:24px;
+                                    border-radius:50%;
+                                    background:{{ category.color }};
+                                    border:1px solid #ddd;
+                                ">
+                            </span>
 
-                        Edit
+                        </td>
 
-                    </a>
+                        <td>
 
-                    <a href="{% url 'delete_category' category.id %}" class="btn btn-danger btn-sm">
+                            <a href="{% url 'update_category' category.id %}"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
 
-                        Delete
+                            <a href="{% url 'delete_category' category.id %}"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
 
-                    </a>
+                        </td>
 
-                </td>
+                    </tr>
 
-            </tr>
+                {% empty %}
 
-        {% empty %}
+                    <tr>
 
-            <tr>
+                        <td colspan="4" class="text-center">
+                            No categories found.
+                        </td>
 
-                <td colspan="2">
+                    </tr>
 
-                    No categories found.
+                {% endfor %}
 
-                </td>
+                </tbody>
 
-            </tr>
+            </table>
 
-        {% endfor %}
+        </div>
 
-        </tbody>
-
-    </table>
+    </div>
 
 </div>
 
