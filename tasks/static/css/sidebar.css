@@ -75,10 +75,7 @@
     padding:30px;
     transition:margin-left .3s ease, width .3s ease;
 }
-.sidebar.collapsed + .content-area{
-    margin-left:80px;
-    width:calc(100% - 80px);
-}
+
 /* ===== Collapsed Sidebar ===== */
 
 .sidebar.collapsed{
@@ -95,4 +92,36 @@
 
 .sidebar.collapsed .sidebar-link{
     justify-content:center;
+}
+
+.sidebar{
+
+padding-top:35px;
+
+}
+
+.sidebar-link{
+
+margin-bottom:8px;
+
+}
+
+.sidebar-link i{
+
+font-size:18px;
+
+width:24px;
+
+text-align:center;
+
+}
+
+.sidebar-link.active{
+
+background:#EEF2FF;
+
+color:#4F46E5;
+
+font-weight:700;
+
 }
