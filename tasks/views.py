@@ -299,11 +299,13 @@ def kanban_board(request):
     ).order_by("-updated_at")
 
     recent_tasks = Task.objects.filter(
-    user=request.user
+    user=request.user,
+    archived=False
     ).order_by("-created_at")[:5]
 
     upcoming_tasks = Task.objects.filter(
     user=request.user,
+    archived=False,
     status="Pending"
     ).order_by("due_date")[:5]
 
@@ -498,33 +500,8 @@ def restore_task(request, id):
         f'Restored task "{task.title}"'
 
     )
-
+    
     return redirect("archived_tasks")
-
-    task = get_object_or_404(
-
-        Task,
-
-        id=id,
-
-        user=request.user
-
-    )
-
-    task.archived = False
-
-    task.save()
-
-    log_activity(
-
-        request.user,
-
-        f'Restored task "{task.title}"'
-
-    )
-
-    return redirect("archived_tasks")
-
 
 @login_required
 def task_detail(request, id):
