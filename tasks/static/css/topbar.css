@@ -1,9 +1,47 @@
 .topbar{
+    position:sticky;
+    top:20px;
+    z-index:900;
 
-position:sticky;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 
-top:20px;
+    padding:18px 28px;
 
-z-index:100;
+    margin-bottom:30px;
+}
 
+.left-section{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.left-section input{
+    width:320px;
+    padding:12px 18px;
+    border-radius:14px;
+}
+
+.right-section{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.notification-dropdown{
+    position:relative;
+}
+
+.notification-menu{
+    position:absolute;
+    top:50px;
+    right:0;
+    width:320px;
+    z-index:1000;
+}
+
+.profile-dropdown{
+    position:relative;
 }

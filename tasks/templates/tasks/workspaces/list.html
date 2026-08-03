@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>Workspaces</h2>
+
+<a href="{% url 'workspace_create' %}" class="btn btn-primary mb-3">
+    New Workspace
+</a>
+
+<table class="table">
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+<th>Tasks</th>
+<th>Teams</th>
+<th>Created</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for workspace in workspaces %}
+
+<tr>
+
+<td>{{ workspace.name }}</td>
+
+<td>{{ workspace.description }}</td>
+
+<td>{{ workspace.tasks.count }}</td>
+
+<td>{{ workspace.teams.count }}</td>
+
+<td>{{ workspace.created_at|date:"M d, Y" }}</td>
+
+<td>
+
+<a href="{% url 'workspace_edit' workspace.id %}"
+class="btn btn-warning btn-sm">
+
+Edit
+
+</a>
+
+<a href="{% url 'workspace_delete' workspace.id %}"
+class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="3">
+
+No workspaces found.
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

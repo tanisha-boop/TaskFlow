@@ -4,9 +4,9 @@
 
         <i class="bi bi-bell"></i>
 
-        {% if notifications|length > 0 %}
+        {% if notification_count > 0 %}
             <span class="notification-badge">
-                {{ notifications|length }}
+                {{ notification_count }}
             </span>
         {% endif %}
 
@@ -14,33 +14,60 @@
 
     <div class="notification-menu" id="notificationMenu">
 
-        <div class="notification-header">
+        <div class="notification-header d-flex justify-content-between align-items-center">
 
             <strong>Notifications</strong>
+
+            <a href="{% url 'notification_list' %}" class="small">
+                View All
+            </a>
 
         </div>
 
         {% if notifications %}
 
-            {% for notification in notifications %}
+            {% for notification in notifications|slice:":5" %}
 
-                <div class="notification-item">
+<a
+    href="{% url 'notification_read' notification.id %}"
+    class="notification-item text-decoration-none d-block {% if not notification.is_read %}fw-bold{% endif %}">
 
-                    {{ notification.message }}
+    <strong>
 
-                </div>
+        {{ notification.title }}
 
-            {% endfor %}
+    </strong>
 
-        {% else %}
+    <br>
 
-            <div class="notification-item">
+    <small>
 
-                No notifications
+        {{ notification.message|truncatechars:60 }}
 
-            </div>
+    </small>
 
-        {% endif %}
+    <br>
+
+    <small class="text-muted">
+
+        {{ notification.created_at|timesince }} ago
+
+    </small>
+
+</a>
+
+{% endfor %}
+
+       {% else %}
+
+<div class="notification-item text-center text-muted">
+
+    No notifications
+
+</div>
+
+{% endif %}
+
 
     </div>
 

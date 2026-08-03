@@ -1,10 +1,20 @@
 from activity.services.logger import log_activity
-
+from notifications.services import create_notification
 from django.shortcuts import render, redirect, get_object_or_404
 
-from .models import Task
+from .models import Task, Workspace
 
-from .forms import TaskForm
+from .forms import (
+
+    TaskForm,
+
+    TaskCommentForm,
+
+    TaskAttachmentForm,
+
+    ChecklistItemForm,
+
+)
 
 from django.contrib.auth.models import User
 
@@ -14,13 +24,12 @@ from django.db.models import Q
 
 from django.core.paginator import Paginator
 
-from tasks.services.notifications import get_notifications
-
+from .models import ChecklistItem
 from datetime import date, timedelta
-
 from django.http import JsonResponse
 import csv
 from django.http import HttpResponse
+from django.utils import timezone
 # Dashboard
 @login_required
 def dashboard(request):
@@ -28,7 +37,7 @@ def dashboard(request):
     search = request.GET.get('search', '')
     status = request.GET.get('status', '')
     priority = request.GET.get("priority", "")
-    sort = request.GET.get("sort", "-created_at")
+    sort = request.GET.get("sort") or "-created_at"
     tasks = Task.objects.filter(user=request.user,archived=False)
     if search:
         tasks = tasks.filter(
@@ -86,10 +95,38 @@ def dashboard(request):
     status="In Progress"
     ).count()
 
+    overdue_tasks = Task.objects.filter(
+        user=request.user,
+        archived=False,
+        due_date__lt=today,
+    ).exclude(
+        status="Completed"
+    ).count()
+
     progress = 0
 
     if total_tasks > 0:
         progress = int((completed_tasks / total_tasks) * 100)
+
+    workspaces = Workspace.objects.filter(
+        user=request.user
+    )
+
+    for workspace in workspaces:
+
+        workspace.total_tasks = workspace.tasks.count()
+
+        workspace.completed_tasks = workspace.tasks.filter(
+            status="Completed"
+        ).count()
+
+        workspace.pending_tasks = workspace.tasks.filter(
+            status="Pending"
+        ).count()
+
+        workspace.progress_tasks = workspace.tasks.filter(
+            status="In Progress"
+        ).count()
 
     context = {
         'tasks': tasks,
@@ -97,7 +134,9 @@ def dashboard(request):
         'completed_tasks': completed_tasks,
         'pending_tasks': pending_tasks,
         "in_progress_tasks": in_progress_tasks,
+        "overdue_tasks": overdue_tasks,
         'progress': progress,
+        "workspaces": workspaces,
     }
 
     return render(request, 'dashboard.html', context)
@@ -512,10 +551,335 @@ def task_detail(request, id):
         user=request.user
     )
 
+    comment_form = TaskCommentForm()
+
+    checklist_form = ChecklistItemForm()
+
+    if request.method == "POST":
+
+        if "message" in request.POST:
+
+            comment_form = TaskCommentForm(request.POST)
+
+            attachment_form = TaskAttachmentForm()
+
+            checklist_form = ChecklistItemForm()
+
+            if comment_form.is_valid():
+
+                comment = comment_form.save(commit=False)
+
+                comment.task = task
+
+                comment.user = request.user
+
+                comment.save()
+
+                create_notification(
+
+                        recipient=task.user,
+
+                        sender=request.user,
+
+                        title="New Comment",
+
+                        message=f"{request.user.username} commented on '{task.title}'.",
+
+                        notification_type="Comment",
+
+                        link=f"/task/{task.id}/",
+
+                    )
+
+                return redirect(
+                    "task_detail",
+                    id=task.id
+                )
+
+        elif "file" in request.FILES:
+
+            comment_form = TaskCommentForm()
+
+            attachment_form = TaskAttachmentForm(
+                request.POST,
+                request.FILES
+            )
+
+            if attachment_form.is_valid():
+
+                attachment = attachment_form.save(
+                    commit=False
+                )
+
+                attachment.task = task
+
+                attachment.uploaded_by = request.user
+
+                attachment.save()
+
+                return redirect(
+                    "task_detail",
+                    id=task.id
+                )
+        elif "title" in request.POST:
+
+            comment_form = TaskCommentForm()
+
+            attachment_form = TaskAttachmentForm()
+
+            checklist_form = ChecklistItemForm(
+                request.POST
+            )
+
+            if checklist_form.is_valid():
+
+                item = checklist_form.save(
+                    commit=False
+                )
+
+                item.task = task
+
+                item.save()
+
+                return redirect(
+                    "task_detail",
+                    id=task.id
+                )
+
+    else:
+
+        comment_form = TaskCommentForm()
+
+        attachment_form = TaskAttachmentForm()
+
+        checklist_form = ChecklistItemForm()
+
+    context = {
+
+        "task": task,
+
+        "comments": task.comments.all(),
+
+        "attachments": task.attachments.all(),
+
+        "checklist": task.checklist_items.all(),
+
+        "history": task.history.all(),
+
+        "reminders": task.reminders.all(),
+
+        "collaborators": task.collaborators.all(),
+
+        "comment_form": comment_form,
+
+        "attachment_form": attachment_form,
+
+        "checklist_form": checklist_form,
+
+    }
+
+    return render(
+    request,
+    "tasks/task_detail.html",
+    context
+)
+
+
+@login_required
+def workspace_list(request):
+
+    workspaces = Workspace.objects.filter(
+        user=request.user
+    ).order_by("name")
+
     return render(
         request,
-        "tasks/task_detail.html",
+        "tasks/workspaces/list.html",
         {
-            "task": task
+            "workspaces": workspaces
         }
+    )
+
+
+@login_required
+def workspace_create(request):
+
+    if request.method == "POST":
+
+        name = request.POST.get("name")
+        description = request.POST.get("description", "")
+        color = request.POST.get("color", "#4F46E5")
+
+        if name:
+
+            Workspace.objects.create(
+                user=request.user,
+                name=name,
+                description=description,
+                color=color
+            )
+
+            return redirect("workspace_list")
+
+    return render(
+        request,
+        "tasks/workspaces/form.html"
+    )
+
+
+@login_required
+def workspace_edit(request, id):
+
+    workspace = get_object_or_404(
+        Workspace,
+        id=id,
+        user=request.user
+    )
+
+    if request.method == "POST":
+
+        workspace.name = request.POST.get("name")
+        workspace.description = request.POST.get("description")
+        workspace.color = request.POST.get("color")
+
+        workspace.save()
+
+        return redirect("workspace_list")
+
+    return render(
+        request,
+        "tasks/workspaces/form.html",
+        {
+            "workspace": workspace
+        }
+    )
+
+
+@login_required
+def workspace_delete(request, id):
+
+    workspace = get_object_or_404(
+        Workspace,
+        id=id,
+        user=request.user
+    )
+
+    workspace.delete()
+
+    return redirect("workspace_list")
+
+@login_required
+def workspace_detail(request, id):
+
+    workspace = get_object_or_404(
+        Workspace,
+        id=id,
+        user=request.user
+    )
+
+    tasks = Task.objects.filter(
+        workspace=workspace
+    ).order_by("-created_at")
+
+    completed_tasks = tasks.filter(
+        status="Completed"
+    ).count()
+
+    pending_tasks = tasks.filter(
+        status="Pending"
+    ).count()
+
+    progress_tasks = tasks.filter(
+        status="In Progress"
+    ).count()
+
+    overdue_tasks = tasks.filter(
+        due_date__lt=timezone.now().date()
+    ).exclude(
+        status="Completed"
+    ).count()
+
+    context = {
+        "workspace": workspace,
+        "tasks": tasks,
+        "completed_tasks": completed_tasks,
+        "pending_tasks": pending_tasks,
+        "progress_tasks": progress_tasks,
+        "overdue_tasks": overdue_tasks,
+    }
+
+    return render(
+        request,
+        "tasks/workspaces/detail.html",
+        context,
+    )
+
+@login_required
+def toggle_checklist(request, id):
+
+    item = get_object_or_404(
+
+        ChecklistItem,
+
+        id=id,
+
+        task__user=request.user,
+
+    )
+
+    item.completed = not item.completed
+
+    item.save()
+
+    return redirect(
+
+        "task_detail",
+
+        id=item.task.id,
+
+    )
+
+@login_required
+def workspace_detail(request, id):
+
+    workspace = get_object_or_404(
+
+        Workspace,
+
+        id=id,
+
+        user=request.user,
+
+    )
+
+    tasks = workspace.tasks.all().order_by("-created_at")
+
+    search = request.GET.get("search")
+
+    if search:
+
+        tasks = tasks.filter(
+            title__icontains=search
+        )
+
+    context = {
+        "workspace": workspace,
+        "tasks": tasks,
+        "search": search,
+        "completed_tasks": tasks.filter(status="Completed").count(),
+        "progress_tasks": tasks.filter(status="In Progress").count(),
+        "overdue_tasks": tasks.filter(
+            due_date__lt=timezone.now().date(),
+            status__in=["Pending", "In Progress"]
+        ).count(),
+    }
+
+    return render(
+
+        request,
+
+        "tasks/workspaces/detail.html",
+
+        context,
+
     )

@@ -8,19 +8,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updateSidebar() {
 
-        if (sidebar.classList.contains("collapsed")) {
+    if (sidebar.classList.contains("collapsed")) {
 
-            content.style.marginLeft = "80px";
-            content.style.width = "calc(100% - 80px)";
+        content.style.marginLeft = "80px";
 
-        } else {
+    } else {
 
-            content.style.marginLeft = "260px";
-            content.style.width = "calc(100% - 260px)";
-
-        }
+        content.style.marginLeft = "260px";
 
     }
+
+}
 
     if (localStorage.getItem("sidebar") === "collapsed") {
         sidebar.classList.add("collapsed");

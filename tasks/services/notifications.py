@@ -2,7 +2,7 @@ from datetime import date, timedelta
 
 from tasks.models import Task
 
-def get_notifications(user):
+def get_due_date_notifications(user):
 
     notifications = []
 

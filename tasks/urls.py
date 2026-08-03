@@ -92,4 +92,43 @@ path(
 
     name="task_detail",
 ),
+
+path(
+    "workspaces/",
+    views.workspace_list,
+    name="workspace_list",
+),
+
+path(
+    "workspaces/<int:id>/",
+    views.workspace_detail,
+    name="workspace_detail",
+),
+
+path(
+    "workspaces/create/",
+    views.workspace_create,
+    name="workspace_create",
+),
+
+path(
+    "workspaces/edit/<int:id>/",
+    views.workspace_edit,
+    name="workspace_edit",
+),
+
+path(
+    "workspaces/delete/<int:id>/",
+    views.workspace_delete,
+    name="workspace_delete",
+),
+path(
+
+    "checklist/<int:id>/toggle/",
+
+    views.toggle_checklist,
+
+    name="toggle_checklist",
+
+),
 ]

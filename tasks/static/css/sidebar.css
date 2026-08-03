@@ -69,11 +69,19 @@
 }
 
 .content-area{
+
+    flex:1;
+
     margin-left:260px;
-    width:calc(100% - 260px);
+
     min-height:100vh;
+
     padding:30px;
-    transition:margin-left .3s ease, width .3s ease;
+
+    overflow-x:hidden;
+
+    transition:margin-left .3s ease;
+
 }
 
 /* ===== Collapsed Sidebar ===== */

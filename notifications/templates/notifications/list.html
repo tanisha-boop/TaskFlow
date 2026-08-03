@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>Notifications</h2>
+
+<a href="{% url 'notification_read_all' %}"
+class="btn btn-primary mb-3">
+
+Mark All Read
+
+</a>
+
+{% for notification in notifications %}
+
+<div class="card mb-3">
+
+<div class="card-body">
+
+{% if not notification.is_read %}
+
+<span class="badge bg-danger">
+
+New
+
+</span>
+
+{% endif %}
+
+<h5>
+
+{{ notification.title }}
+
+</h5>
+
+<p>
+
+{{ notification.message }}
+
+</p>
+
+<small>
+
+{{ notification.created_at }}
+
+</small>
+
+<br><br>
+
+<a
+href="{% url 'notification_read' notification.id %}"
+class="btn btn-sm btn-outline-primary">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-info">
+
+No notifications.
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

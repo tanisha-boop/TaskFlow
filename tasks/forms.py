@@ -1,7 +1,12 @@
 from django import forms
-from .models import Task
+from .models import (
+    Task,
+    TaskComment,
+    TaskAttachment,
+    ChecklistItem,
+)
 from categories.models import Category
-
+from .models import Workspace
 
 class TaskForm(forms.ModelForm):
 
@@ -10,6 +15,8 @@ class TaskForm(forms.ModelForm):
         model = Task
 
         fields = [
+
+            "workspace",
 
             "category",
 
@@ -24,6 +31,12 @@ class TaskForm(forms.ModelForm):
         ]
 
         widgets = {
+
+            "workspace": forms.Select(
+                attrs={
+                    "class": "form-select"
+                }
+            ),
 
             "category": forms.Select(
                 attrs={
@@ -72,3 +85,66 @@ class TaskForm(forms.ModelForm):
             self.fields["category"].queryset = Category.objects.filter(
                 user=user
             )
+
+            self.fields["workspace"].queryset = Workspace.objects.filter(
+    user=user
+)
+            
+class TaskCommentForm(forms.ModelForm):
+
+    class Meta:
+
+        model = TaskComment
+
+        fields = [
+
+            "message",
+
+        ]
+
+        widgets = {
+
+            "message": forms.Textarea(
+
+                attrs={
+
+                    "class": "form-control",
+
+                    "rows": 3,
+
+                    "placeholder": "Write a comment..."
+
+                }
+
+            )
+
+        }
+class TaskAttachmentForm(forms.ModelForm):
+
+    class Meta:
+
+        model = TaskAttachment
+
+        fields = [
+            "file",
+        ]
+class ChecklistItemForm(forms.ModelForm):
+
+    class Meta:
+
+        model = ChecklistItem
+
+        fields = [
+            "title",
+        ]
+
+        widgets = {
+
+            "title": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "New checklist item"
+                }
+            )
+
+        }

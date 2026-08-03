@@ -32,22 +32,6 @@ min-height:100vh;
 
 }
 
-.content-area{
-
-flex:1;
-
-display:flex;
-
-flex-direction:column;
-
-padding:30px;
-
-gap:25px;
-
-overflow-x:hidden;
-
-}
-
 .main-content{
 
 display:flex;

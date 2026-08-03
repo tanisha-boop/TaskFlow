@@ -51,6 +51,10 @@ path(
     "activity/",
     include("activity.urls")
 ),
+path(
+    "notifications/",
+    include("notifications.urls"),
+),
 ]
 
 if settings.DEBUG:
