@@ -1,40 +1,119 @@
 # TaskFlow
 
-TaskFlow is a Django-based SaaS productivity application designed to manage personal and collaborative tasks.
+TaskFlow is a modern task management web application built with Django. It allows users to organize workspaces, manage tasks, collaborate with teams, upload attachments, monitor analytics, and track productivity through an intuitive dashboard.
+
+---
 
 ## Features
 
-- User authentication
-- Task management
-- Categories
+- User Authentication
+- Dashboard Analytics
+- Task Management
+- Categories & Tags
 - Workspaces
-- Kanban board
-- Analytics dashboard
-- Task comments
-- Checklist items
-- Reminders
+- Teams & Collaboration
+- Comments
+- Checklist
+- Attachments
 - Notifications
-- Archive system
+- Calendar View
+- Kanban Board
+- CSV Import & Export
+- Activity History
+- Dark Mode
+- Docker Support
 
-## Technologies
+---
 
-- Python
-- Django
+## Technologies Used
+
+- Python 3.12
+- Django 6
 - SQLite
-- Bootstrap
+- HTML
+- CSS
+- Bootstrap 5
 - JavaScript
-- HTML/CSS
+- Docker
+- Git & GitHub
 
-## Setup
+---
 
-Clone repository:
+## Installation
 
-git clone repository-url
+Clone the repository
 
-Install dependencies:
+```bash
+git clone https://github.com/tanisha-boop/TaskFlow.git
+```
 
+Go inside the project
+
+```bash
+cd TaskFlow
+```
+
+Checkout the development branch
+
+```bash
+git checkout taskflow-v2
+```
+
+Install requirements
+
+```bash
 pip install -r requirements.txt
+```
 
-Run:
+Run migrations
 
+```bash
+python manage.py migrate
+```
+
+Start the server
+
+```bash
 python manage.py runserver
+```
+
+---
+
+## Docker
+
+Build
+
+```bash
+docker compose build
+```
+
+Run
+
+```bash
+docker compose up
+```
+
+---
+
+## Project Structure
+
+```
+accounts/
+activity/
+calendar_app/
+categories/
+notifications/
+profiles/
+tags/
+tasks/
+templates/
+config/
+```
+
+---
+
+## Author
+
+Tanisha Jalaf
+BS Information Technology
+Interface Computer College
